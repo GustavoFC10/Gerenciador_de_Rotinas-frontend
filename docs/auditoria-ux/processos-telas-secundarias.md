@@ -110,7 +110,7 @@ A Regularidade ou o Financeiro informa os dias adicionais e o motivo no diálogo
 
 Ao receber o pedido, o backend deve enviar à Diretoria um e-mail com a solicitação, o solicitante, o motivo, a quantidade de dias e um link para a ficha. Durante a análise, o lembrete de atraso deve avisar que o pedido atual está sem resposta. A Diretoria decide pelo cartão da ficha. **Aceitar pedido** acrescenta automaticamente os dias solicitados ao prazo. **Recusar pedido** preserva o prazo, remove o aviso e retoma o modelo habitual de lembrete.
 
-O preview local simula a solicitação e as duas decisões para revisão da interface. A integração real depende das rotas e dos campos publicados pelo backend. O controle **?** segue o padrão de revelação por ativação do Carbon. [Toggletip do Carbon Design System](https://www.carbondesignsystem.com/building-blocks/core/components/toggletip/guidelines)
+A ficha usa a API de pedidos de aumento de prazo para consultar, solicitar e decidir. A prévia local simula as mesmas rotas para revisão da interface. O controle **?** segue o padrão de revelação por ativação do Carbon. [Toggletip do Carbon Design System](https://www.carbondesignsystem.com/building-blocks/core/components/toggletip/guidelines)
 
 ## Artefatos e verificação
 

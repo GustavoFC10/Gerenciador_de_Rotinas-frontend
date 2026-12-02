@@ -210,6 +210,9 @@ beforeEach(() => {
   client = new QueryClient({
     defaultOptions: { queries: { retry: false, staleTime: Infinity } },
   })
+  vi.spyOn(processService, 'deadlineRequests').mockResolvedValue(
+    response({ canRequest: false, canReview: false, pending: null }),
+  )
   vi.spyOn(processService, 'catalog').mockImplementation(async () =>
     response(catalog),
   )

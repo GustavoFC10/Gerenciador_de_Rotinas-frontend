@@ -13,6 +13,9 @@ import type {
   ProcessCatalog,
   ProcessLeggacyMetric,
   ProcessCreateInput,
+  ProcessDeadlineDecision,
+  ProcessDeadlineRequestInput,
+  ProcessDeadlineRequestState,
   ProcessEntriesFilters,
   ProcessEntriesPage,
   ProcessFilters,
@@ -38,6 +41,7 @@ import {
   parseProcessAlert,
   parseProcessAlertPage,
   parseProcessAlertRecipientPage,
+  parseProcessDeadlineRequestState,
   parseProcessDetail,
   parseProcessEntriesPage,
   parseProcessFollowUp,
@@ -123,6 +127,46 @@ export class ProcessService {
   get(id: string, signal?: AbortSignal): Promise<ApiResponse<ProcessResource>> {
     return this.validated(
       () => this.client.get(processPath(id), { signal }),
+      parseProcessDetail,
+    )
+  }
+
+  deadlineRequests(
+    id: string,
+    signal?: AbortSignal,
+  ): Promise<ApiResponse<ProcessDeadlineRequestState>> {
+    return this.validated(
+      () => this.client.get(`${processPath(id)}deadline-requests/`, { signal }),
+      parseProcessDeadlineRequestState,
+    )
+  }
+
+  requestDeadline(
+    id: string,
+    input: ProcessDeadlineRequestInput,
+    idempotencyKey: string,
+  ): Promise<ApiResponse<ProcessResource>> {
+    return this.validated(
+      () =>
+        this.client.post(`${processPath(id)}deadline-requests/`, input, {
+          idempotencyKey,
+        }),
+      parseProcessDetail,
+    )
+  }
+
+  decideDeadlineRequest(
+    id: string,
+    requestId: string,
+    version: number,
+    decision: ProcessDeadlineDecision,
+  ): Promise<ApiResponse<ProcessResource>> {
+    return this.validated(
+      () =>
+        this.client.post(
+          `${processPath(id)}deadline-requests/${encodeURIComponent(requestId)}/decision/`,
+          { version, decision },
+        ),
       parseProcessDetail,
     )
   }

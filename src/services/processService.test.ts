@@ -11,6 +11,68 @@ import { ProcessContractError } from './processContract'
 import { ProcessService } from './processService'
 
 describe('ProcessService revision 2', () => {
+  it('uses the process deadline routes with the idempotency key and current version', async () => {
+    const requestId = '53c5fcc1-b0c9-4a8a-9e71-09c189eb6410'
+    const pending = {
+      canRequest: false,
+      canReview: false,
+      pending: { id: requestId, additionalDays: 5 },
+    }
+    const submitted = makeProcessTestResource({
+      prazo: '2026-11-24',
+      version: 5,
+    })
+    const accepted = { ...submitted, prazo: '2026-11-29', version: 6 }
+    const fetchImplementation = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(jsonResponse(pending))
+      .mockResolvedValueOnce(jsonResponse(submitted, 201))
+      .mockResolvedValueOnce(jsonResponse(accepted))
+    const service = createService(fetchImplementation)
+    const input = {
+      version: 4,
+      additionalDays: 5,
+      reason: 'Aguardando documentos',
+    }
+    const path = '/api/v1/processes/process-1/deadline-requests/'
+
+    expect((await service.deadlineRequests(submitted.id)).data).toEqual(pending)
+    expect(
+      (await service.requestDeadline(submitted.id, input, 'request-key')).data,
+    ).toEqual(submitted)
+    expect(
+      (
+        await service.decideDeadlineRequest(
+          submitted.id,
+          requestId,
+          5,
+          'accept',
+        )
+      ).data,
+    ).toEqual(accepted)
+
+    const [[readUrl, read], [submitUrl, submit], [decisionUrl, decision]] =
+      fetchImplementation.mock.calls
+    expect(new URL(String(readUrl)).pathname).toBe(path)
+    expect(read?.method).toBe('GET')
+    expect(new URL(String(submitUrl)).pathname).toBe(path)
+    expect(submit?.method).toBe('POST')
+    expect(new Headers(submit?.headers).get('Idempotency-Key')).toBe(
+      'request-key',
+    )
+    expect(new Headers(submit?.headers).get('X-CSRFToken')).toBe('csrf-token')
+    expect(JSON.parse(String(submit?.body))).toEqual(input)
+    expect(new URL(String(decisionUrl)).pathname).toBe(
+      `${path}${requestId}/decision/`,
+    )
+    expect(decision?.method).toBe('POST')
+    expect(new Headers(decision?.headers).get('X-CSRFToken')).toBe('csrf-token')
+    expect(JSON.parse(String(decision?.body))).toEqual({
+      version: 5,
+      decision: 'accept',
+    })
+  })
+
   it.each([true, false])(
     'creates and edits exclusion with explicit delivery %s, session, CSRF and stable retry key',
     async (entregaDocumentacao) => {

@@ -2151,10 +2151,10 @@ export class PreviewBackend {
         )?.request
         const deadlineDecision =
           method === 'POST'
-            ? /^preview-deadline-requests\/([^/]+)\/decision$/.exec(action)
+            ? /^deadline-requests\/([^/]+)\/decision$/.exec(action)
             : null
         if (method === 'GET') {
-          if (action === 'preview-deadline-requests') {
+          if (action === 'deadline-requests') {
             return json({
               canRequest:
                 mayRequestDeadline &&
@@ -2212,7 +2212,7 @@ export class PreviewBackend {
           if (action) return error(404, 'Recurso não encontrado no preview.')
           return json(this.project(process), 200, process.version)
         }
-        if (method === 'POST' && action === 'preview-deadline-requests') {
+        if (method === 'POST' && action === 'deadline-requests') {
           if (!mayRequestDeadline)
             return error(
               403,

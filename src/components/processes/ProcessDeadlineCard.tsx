@@ -1,8 +1,9 @@
-import { keepPreviousData, skipToken, useQuery } from '@tanstack/react-query'
-import { useContext, useId, useRef, useState, type FormEvent } from 'react'
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
+import { useId, useRef, useState, type FormEvent } from 'react'
 import { processQueryKeys } from '../../query/processQueryKeys'
 import type { OrganizationQueryScope } from '../../query/queryKeys'
 import type { ApiResponse } from '../../services/httpClient'
+import { processService } from '../../services/processService'
 import type {
   ProcessDeadlineDecision,
   ProcessResource,
@@ -14,7 +15,6 @@ import Dialog from '../ui/Dialog'
 import IconButton from '../ui/IconButton'
 import Textarea from '../ui/Textarea'
 import TextField from '../ui/TextField'
-import { ProcessDeadlineRequestsContext } from './ProcessDeadlineRequestsContext'
 import ProcessIcon from './ProcessIcon'
 
 type DeadlineMutation = (
@@ -39,8 +39,6 @@ export default function ProcessDeadlineCard({
   onMutate: DeadlineMutation
 }) {
   const titleId = useId()
-  const integrationId = useId()
-  const gateway = useContext(ProcessDeadlineRequestsContext)
   const [requestOpen, setRequestOpen] = useState(false)
   const [decisionInFlight, setDecisionInFlight] =
     useState<ProcessDeadlineDecision | null>(null)
@@ -56,14 +54,13 @@ export default function ProcessDeadlineCard({
       process.id,
       process.version,
     ),
-    queryFn: gateway
-      ? ({ signal }) => gateway.read(process.id, signal)
-      : skipToken,
-    enabled: !!gateway && (mayRequest || mayReview),
+    queryFn: async ({ signal }) =>
+      (await processService.deadlineRequests(process.id, signal)).data,
+    enabled: mayRequest || mayReview,
     placeholderData: keepPreviousData,
     retry: false,
   })
-  const workflow = gateway && !query.isError ? query.data : undefined
+  const workflow = query.isError ? undefined : query.data
   const pending =
     workflow?.pending && workflow.pending.id !== reviewedRequest
       ? workflow.pending
@@ -79,21 +76,23 @@ export default function ProcessDeadlineCard({
         ? 'today'
         : undefined
   const canSend =
-    !!gateway &&
-    showRequest &&
-    !!workflow?.canRequest &&
-    !query.isPlaceholderData
+    showRequest && !!workflow?.canRequest && !query.isPlaceholderData
   const readError = query.error ? getErrorPresentation(query.error) : null
 
   async function decide(choice: ProcessDeadlineDecision) {
-    if (!gateway || !pending || !canReview || busy || query.isPlaceholderData)
-      return
+    if (!pending || !canReview || busy || query.isPlaceholderData) return
     const id = pending.id
     setDecisionInFlight(choice)
     setDecisionError('')
     try {
       const done = await onMutate(
-        () => gateway.decide(process.id, id, process.version, choice),
+        () =>
+          processService.decideDeadlineRequest(
+            process.id,
+            id,
+            process.version,
+            choice,
+          ),
         choice === 'accept'
           ? 'Pedido aceito. Prazo atualizado.'
           : 'Pedido recusado.',
@@ -174,30 +173,22 @@ export default function ProcessDeadlineCard({
         </div>
       )}
       {showRequest && (
-        <>
-          <button
-            type="button"
-            className="btn primary"
-            data-deadline-tone={deadlineTone}
-            disabled={busy || !canSend}
-            aria-describedby={!gateway ? integrationId : undefined}
-            onClick={() => setRequestOpen(true)}
-          >
-            Pedir aumento de prazo
-          </button>
-          {!gateway && (
-            <p className="app-caption" id={integrationId}>
-              Envio aguardando integração.
-            </p>
-          )}
-        </>
+        <button
+          type="button"
+          className="btn primary"
+          data-deadline-tone={deadlineTone}
+          disabled={busy || !canSend}
+          onClick={() => setRequestOpen(true)}
+        >
+          Pedir aumento de prazo
+        </button>
       )}
-      {gateway && (mayRequest || mayReview) && query.isPending && (
+      {(mayRequest || mayReview) && query.isPending && (
         <p className="app-caption" role="status">
           Carregando situação do pedido…
         </p>
       )}
-      {gateway && (mayRequest || mayReview) && readError && (
+      {(mayRequest || mayReview) && readError && (
         <div className="process-deadline-error" role="alert">
           <p className="app-caption">
             Não foi possível consultar o pedido de prazo.
@@ -215,7 +206,7 @@ export default function ProcessDeadlineCard({
           </button>
         </div>
       )}
-      {requestOpen && gateway && (
+      {requestOpen && (
         <ProcessDeadlineRequestDialog
           process={process}
           enabled={canSend}
@@ -225,7 +216,7 @@ export default function ProcessDeadlineCard({
           submit={(days, reason, key, reportError) =>
             onMutate(
               () =>
-                gateway.submit(
+                processService.requestDeadline(
                   process.id,
                   { version: process.version, additionalDays: days, reason },
                   key,
@@ -375,6 +366,7 @@ function ProcessDeadlineRequestDialog({
         <Textarea
           label="Motivo"
           rows={4}
+          maxLength={5000}
           required
           disabled={saving}
           value={reason}
