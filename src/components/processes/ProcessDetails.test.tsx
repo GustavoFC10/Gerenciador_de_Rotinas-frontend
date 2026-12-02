@@ -30,6 +30,9 @@ let root: Root
 let client: QueryClient
 const scope = { organizationId: 'org-1', membershipId: 'member-1' }
 beforeEach(() => {
+  vi.spyOn(processService, 'deadlineRequests').mockResolvedValue(
+    response({ canRequest: false, canReview: false, pending: null }),
+  )
   vi.spyOn(processService, 'followUps').mockResolvedValue(
     response({ count: 0, next: null, previous: null, results: [] }),
   )
@@ -104,6 +107,100 @@ describe('ProcessDetails', () => {
       }
     },
   )
+  it('sends a deadline request from the Financeiro process detail', async () => {
+    const process = makeProcessTestResource({
+      status: 'atrasado',
+      prazo: '2026-11-24',
+      permissions: {
+        ...processTestCatalog.permissions,
+        sectors: ['fin'],
+        edit: false,
+      },
+    })
+    vi.mocked(processService.deadlineRequests).mockResolvedValue(
+      response({ canRequest: true, canReview: false, pending: null }),
+    )
+    const updated = { ...process, version: process.version + 1 }
+    const request = vi
+      .spyOn(processService, 'requestDeadline')
+      .mockResolvedValue(response(updated))
+    const { button, onChange } = await render(process)
+    await settleQueries()
+    const trigger = button('Pedir aumento de prazo')
+    expect(trigger.disabled).toBe(false)
+    await act(async () => trigger.click())
+
+    const form = document.querySelector<HTMLFormElement>(
+      '[role="dialog"] form',
+    )!
+    const days = form.querySelector<HTMLInputElement>('input[type="number"]')!
+    const reason = form.querySelector('textarea')!
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        'value',
+      )!.set!.call(days, '5')
+      days.dispatchEvent(new Event('input', { bubbles: true }))
+      Object.getOwnPropertyDescriptor(
+        HTMLTextAreaElement.prototype,
+        'value',
+      )!.set!.call(reason, 'Aguardando documentos')
+      reason.dispatchEvent(new Event('input', { bubbles: true }))
+    })
+    await act(async () =>
+      form.dispatchEvent(
+        new Event('submit', { bubbles: true, cancelable: true }),
+      ),
+    )
+    expect(request).toHaveBeenCalledWith(
+      process.id,
+      {
+        version: process.version,
+        additionalDays: 5,
+        reason: 'Aguardando documentos',
+      },
+      expect.any(String),
+    )
+    expect(onChange).toHaveBeenCalledWith(updated)
+  })
+
+  it.each([
+    ['Aceitar pedido', 'accept', '2026-11-29'],
+    ['Recusar pedido', 'reject', '2026-11-24'],
+  ] as const)(
+    'lets Diretoria use %s in the process detail',
+    async (label, decision, prazo) => {
+      const process = makeProcessTestResource({
+        status: 'atrasado',
+        prazo: '2026-11-24',
+      })
+      const pending = {
+        id: '53c5fcc1-b0c9-4a8a-9e71-09c189eb6410',
+        additionalDays: 5,
+        reason: 'Aguardando documentos',
+      }
+      vi.mocked(processService.deadlineRequests).mockResolvedValue(
+        response({ canRequest: false, canReview: true, pending }),
+      )
+      const updated = { ...process, prazo, version: process.version + 1 }
+      const decide = vi
+        .spyOn(processService, 'decideDeadlineRequest')
+        .mockResolvedValue(response(updated))
+      const { button, onChange } = await render(process)
+      await settleQueries()
+      expect(host.textContent).toContain(pending.reason)
+      await act(async () => button(label).click())
+      expect(decide).toHaveBeenCalledWith(
+        process.id,
+        pending.id,
+        process.version,
+        decision,
+      )
+      expect(onChange).toHaveBeenCalledWith(updated)
+      expect(host.textContent).not.toContain('Pedido em análise')
+    },
+  )
+
   it.each([true, false])(
     'renders the effective exclusion snapshot with delivery %s instead of rebuilding the catalog',
     async (entregaDocumentacao) => {

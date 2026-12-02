@@ -6,6 +6,7 @@ import type {
   ProcessAlertRecipientFilters,
   ProcessAlertRecipientPage,
   ProcessCatalog,
+  ProcessDeadlineRequestState,
   ProcessLeggacyMetric,
   ProcessEntriesFilters,
   ProcessEntriesPage,
@@ -548,6 +549,23 @@ export function parseProcessDetail(
       requestId,
     )
   return result
+}
+
+export function parseProcessDeadlineRequestState(
+  value: unknown,
+  requestId?: string | null,
+): ProcessDeadlineRequestState {
+  return decode(
+    value,
+    shape({
+      canRequest: boolean,
+      canReview: boolean,
+      pending: nullable(
+        shape({ id: uuid, additionalDays: positive, reason: optional(string) }),
+      ),
+    }),
+    requestId,
+  )
 }
 
 export function parseProcessPage(
