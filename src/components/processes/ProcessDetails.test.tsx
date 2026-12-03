@@ -880,7 +880,10 @@ describe('ProcessDetails', () => {
     expect(details.querySelector('h2')?.textContent).toBe('Dados do processo')
     expect(details.textContent).toContain('Custo do processo')
     expect(details.textContent).toContain('Novo honorário mensal')
-    expect(details.textContent).toContain('Código interno')
+    expect(host.querySelector('.phead h1')?.textContent).toBe(
+      'Abertura de empresa para Empresa Exemplo',
+    )
+    expect(host.textContent).not.toContain('ABE-2610-TEST')
     expect(host.querySelector('.process-deadline-card')?.textContent).toContain(
       'Sem prazo definido',
     )

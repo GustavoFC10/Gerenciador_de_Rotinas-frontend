@@ -5,11 +5,11 @@
 } from '../../types/processes'
 import {
   formatProcessDate,
+  formatProcessName,
   PROCESS_SECTORS,
   processStatus,
 } from '../../utils/processPresentation'
 import ProcessIcon from './ProcessIcon'
-import ProcessTypeBadge from './ProcessTypeBadge'
 
 interface Props {
   process: ProcessSummary
@@ -28,6 +28,7 @@ export default function ProcessSummaryRow({
   compact,
   timeZone,
 }: Props) {
+  const name = formatProcessName(catalog, process)
   const status = processStatus(process)
   const analysis = process.analysis
   const progress = analysis.totalTasks
@@ -66,10 +67,9 @@ export default function ProcessSummaryRow({
       >
         <span className={`badge ${status.tone}`}>{status.label}</span>
         <span className="t">
-          <b>{process.empresa}</b>
+          <b>{name}</b>
           <small>{step}</small>
           {nextTask}
-          <ProcessTypeBadge catalog={catalog} tipo={process.tipo} />
           {responsible && (
             <span className="waiting">Responsável: {responsible}</span>
           )}
@@ -94,11 +94,8 @@ export default function ProcessSummaryRow({
       onClick={() => onOpen(process.id)}
     >
       <span className="nm">
-        <b>{process.empresa}</b>
-        <small>
-          <ProcessTypeBadge catalog={catalog} tipo={process.tipo} />
-          {process.cnpj ? ` · ${process.cnpj}` : ''}
-        </small>
+        <b>{name}</b>
+        {process.cnpj && <small>{process.cnpj}</small>}
       </span>
       <span className="st">
         {nextTask}

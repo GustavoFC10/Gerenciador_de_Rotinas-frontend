@@ -4,7 +4,11 @@ import type {
   ProcessMonthlyReport,
   ProcessMovementItem,
 } from '../types/processes'
-import { monthLabel, processTypeName } from '../utils/processPresentation'
+import {
+  formatProcessName,
+  monthLabel,
+  processTypeName,
+} from '../utils/processPresentation'
 import {
   decimalToCents as decimalCents,
   formatProcessMoney,
@@ -380,25 +384,17 @@ export async function downloadProcessReportPdf(
     sorted.forEach((item) => {
       doc.setFont('helvetica', 'bold')
       doc.setFontSize(10)
-      const company = doc.splitTextToSize(
-        pdfText(item.empresa.toUpperCase()),
+      const name = doc.splitTextToSize(
+        pdfText(formatProcessName(catalog, item)),
         contentWidth - 62,
       )
-      doc.setFont('helvetica', 'normal')
-      doc.setFontSize(8.5)
-      const type = doc.splitTextToSize(typeName(item.tipo), contentWidth - 62)
-      const rowHeight = Math.max(15, company.length * 4.4 + type.length * 4 + 6)
+      const rowHeight = Math.max(15, name.length * 4.4 + 6)
       ensure(rowHeight)
       y += 5
       doc.setFont('helvetica', 'bold')
       doc.setFontSize(10)
       ink(COLORS.ink)
-      write(company, margin, y, { lineHeightFactor: 1.2 })
-      doc.setFont('helvetica', 'normal')
-      doc.setFontSize(8.5)
-      ink(COLORS.muted)
-      write(type, margin, y + company.length * 4.4, { lineHeightFactor: 1.2 })
-      doc.setFont('helvetica', 'bold')
+      write(name, margin, y, { lineHeightFactor: 1.2 })
       const value =
         item.value == null
           ? 'Não informado'

@@ -13,11 +13,14 @@ import type {
   PreparedProcessAlert,
   ProcessAlert,
   ProcessAlertFilters,
-  ProcessPermissions,
+  ProcessCatalog,
   ProcessSector,
 } from '../../types/processes'
 import { getErrorPresentation } from '../../utils/apiErrors'
-import { formatProcessDate } from '../../utils/processPresentation'
+import {
+  formatProcessDate,
+  formatProcessName,
+} from '../../utils/processPresentation'
 import ProcessIcon from './ProcessIcon'
 import ProcessQueryError from './ProcessQueryError'
 import ProcessRecipientSelector from './ProcessRecipientSelector'
@@ -25,7 +28,7 @@ import '../../styles/process-alerts.css'
 
 interface Props {
   scope: OrganizationQueryScope
-  permissions: ProcessPermissions
+  catalog: ProcessCatalog
   timeZone?: string
   onOpen: (processId: string) => void
   onUnavailable?: (error: unknown) => void
@@ -37,8 +40,15 @@ const statusLabels = {
   resolved: 'Situação encerrada',
 } as const
 
+function alertProcessName(catalog: ProcessCatalog, alert: ProcessAlert) {
+  // A API de avisos fornece o código com a sigla do tipo como prefixo.
+  const [sigla] = alert.codigo.split('-', 1)
+  const tipo = catalog.types.find((type) => type.sigla === sigla)?.id
+  return formatProcessName(catalog, { tipo, empresa: alert.empresa })
+}
+
 export default function ProcessAlerts(props: Props) {
-  if (!props.permissions.create)
+  if (!props.catalog.permissions.create)
     return (
       <div className="panel empty">
         <h1>Acesso restrito</h1>
@@ -53,7 +63,13 @@ export default function ProcessAlerts(props: Props) {
   )
 }
 
-function AuthorizedAlerts({ scope, timeZone, onOpen, onUnavailable }: Props) {
+function AuthorizedAlerts({
+  scope,
+  catalog,
+  timeZone,
+  onOpen,
+  onUnavailable,
+}: Props) {
   const client = useQueryClient()
   const [status, setStatus] = useState<ProcessAlertFilters['status']>('pending')
   const [page, setPage] = useState(1)
@@ -192,12 +208,11 @@ function AuthorizedAlerts({ scope, timeZone, onOpen, onUnavailable }: Props) {
                 <span className={`process-alert-status ${alert.status}`}>
                   {statusLabels[alert.status]}
                 </span>
-                <strong>{alert.empresa}</strong>
+                <strong>{alertProcessName(catalog, alert)}</strong>
                 <span>
                   {alert.kind === 'leggacy'
                     ? 'Retorno da Leggacy'
-                    : 'Processo em atraso'}{' '}
-                  · {alert.codigo}
+                    : 'Processo em atraso'}
                 </span>
                 <small>
                   Criado em {formatProcessDate(alert.createdAt, timeZone)}
@@ -257,6 +272,7 @@ function AuthorizedAlerts({ scope, timeZone, onOpen, onUnavailable }: Props) {
                 key={selectedId}
                 scope={scope}
                 alert={detail.data}
+                processName={alertProcessName(catalog, detail.data)}
                 timeZone={timeZone}
                 onOpen={onOpen}
                 onForbidden={restrict}
@@ -272,12 +288,14 @@ function AuthorizedAlerts({ scope, timeZone, onOpen, onUnavailable }: Props) {
 function AlertEditor({
   scope,
   alert,
+  processName,
   timeZone,
   onOpen,
   onForbidden,
 }: {
   scope: OrganizationQueryScope
   alert: ProcessAlert
+  processName: string
   timeZone?: string
   onOpen: (processId: string) => void
   onForbidden: (error: unknown) => void
@@ -320,6 +338,14 @@ function AlertEditor({
   }, [retryUntil])
   const pending = alert.status === 'pending'
   const preparationCurrent = !!prepared && prepared.version === alert.version
+  const processReference = `Processo: ${alert.codigo}`
+  const displayedBody = (
+    preparationCurrent ? prepared.body : alert.body
+  ).replace(/^Processo: [^\r\n]+/m, (line) =>
+    line === processReference || line.startsWith(`${processReference} · `)
+      ? `Processo: ${processName}`
+      : line,
+  )
   const disabled = !!busy || waiting
 
   function editSelection() {
@@ -478,9 +504,8 @@ function AlertEditor({
         <span className={`process-alert-status ${alert.status}`}>
           {statusLabels[alert.status]}
         </span>
-        <h2>{alert.empresa}</h2>
+        <h2>{processName}</h2>
         <p>
-          {alert.codigo} ·{' '}
           {alert.kind === 'leggacy'
             ? 'Retorno da Leggacy'
             : 'Processo em atraso'}
@@ -539,7 +564,7 @@ function AlertEditor({
         <h3>Assunto</h3>
         <p>{preparationCurrent ? prepared.subject : alert.subject}</p>
         <h3>Mensagem</h3>
-        <pre>{preparationCurrent ? prepared.body : alert.body}</pre>
+        <pre>{displayedBody}</pre>
       </details>
       {pending ? (
         <>

@@ -18,6 +18,7 @@ import type {
 } from '../../types/processes'
 import {
   formatBRL,
+  formatProcessName,
   monthLabel,
   shiftMonth,
 } from '../../utils/processPresentation'
@@ -293,10 +294,7 @@ function MovementList({
               onClick={() => onOpen(item.processId)}
             >
               <span className="nm">
-                <b>{item.empresa}</b>
-                <small>
-                  <ProcessTypeBadge catalog={catalog} tipo={item.tipo} />
-                </small>
+                <b>{formatProcessName(catalog, item)}</b>
               </span>
               <span
                 className={`mv ${item.value == null ? 'none' : sign > 0 ? 'up' : 'down'}`}
@@ -581,10 +579,7 @@ function ReportRows({
     items.map((item) => (
       <div className="rr" key={item.processId}>
         <div>
-          <b>{item.empresa}</b>
-          <small>
-            <ProcessTypeBadge catalog={catalog} tipo={item.tipo} />
-          </small>
+          <b>{formatProcessName(catalog, item)}</b>
         </div>
         <span className={item.value == null ? 'na' : sign > 0 ? 'up' : 'down'}>
           {item.value == null

@@ -9,6 +9,7 @@ import type {
   ProcessResource,
   ProcessTypeId,
 } from '../../types/processes'
+import { formatProcessName } from '../../utils/processPresentation'
 import ProcessFields, {
   ProcessAlterationFields,
   ProcessOtherFields,
@@ -152,7 +153,9 @@ export default function ProcessForm({
               {process ? 'Editar processo' : 'Novo processo'}
             </div>
             <h2 id={`${id}-title`}>
-              {process ? process.empresa : 'Qual processo vamos abrir?'}
+              {process
+                ? formatProcessName(catalog, process)
+                : 'Qual processo vamos abrir?'}
             </h2>
           </div>
           <button

@@ -6,7 +6,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { processService } from '../../services/processService'
 import { ApiError, type ApiResponse } from '../../services/httpClient'
 import type { ProcessAlert, ProcessPermissions } from '../../types/processes'
-import { processTestPermissions } from './processTestFixtures'
+import {
+  processTestCatalog,
+  processTestPermissions,
+} from './processTestFixtures'
 import ProcessAlerts from './ProcessAlerts'
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
@@ -50,7 +53,7 @@ beforeEach(() => {
     followUpId: null,
     stageIndex: null,
     subject: 'Retorno da Leggacy',
-    body: '<script>texto seguro</script>',
+    body: 'Processo: ABE-TEST · Abertura de empresa\r\n<script>texto seguro</script>',
     defaultSectors: ['com', 'fin'],
     selectedSectors: [],
     selectedMemberIds: [],
@@ -153,7 +156,7 @@ async function render(
       <QueryClientProvider client={client}>
         <ProcessAlerts
           scope={nextScope}
-          permissions={permissions}
+          catalog={{ ...processTestCatalog, permissions }}
           onOpen={vi.fn()}
           onUnavailable={onUnavailable}
         />
@@ -231,6 +234,17 @@ describe('central de avisos manuais', () => {
     await render()
     await openAlert()
     expect(host.textContent).toContain('81 avisos')
+    const name = 'Abertura de empresa para Empresa Exemplo'
+    expect(host.querySelector('.process-alert-row strong')?.textContent).toBe(
+      name,
+    )
+    expect(host.querySelector('.process-alert-editor h2')?.textContent).toBe(
+      name,
+    )
+    expect(host.querySelector('pre')?.textContent).toContain(
+      `Processo: ${name}`,
+    )
+    expect(host.textContent).not.toContain(alert.codigo)
     expect(host.querySelectorAll('.process-recipient-trigger')).toHaveLength(1)
     expect(
       host
@@ -258,6 +272,9 @@ describe('central de avisos manuais', () => {
       host.querySelectorAll('.process-alert-effective-recipients li'),
     ).toHaveLength(1)
     expect(copy).toHaveBeenCalledWith('TEXTO EXATO RETORNADO PELO SERVIDOR')
+    expect(host.querySelector('pre')?.textContent).toContain(
+      `Processo: ${name}`,
+    )
     expect(processService.declareAlertSent).not.toHaveBeenCalled()
     await click('Declarar envio realizado')
     await waitFor(() => host.textContent!.includes('Diretora Ana'))

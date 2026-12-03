@@ -183,12 +183,15 @@ describe('ProcessMovements query lifecycle', () => {
       .spyOn(processService, 'monthlyReport')
       .mockResolvedValue(response())
     await render()
-    expect(host.textContent).toContain('Cliente Confidencial')
+    const name = 'Abertura de empresa para Cliente Confidencial'
+    expect(host.querySelector('.mrow b')?.textContent).toBe(name)
     const openReport = [
       ...host.querySelectorAll<HTMLButtonElement>('button'),
     ].find((button) => button.textContent?.includes('Relatório do mês'))!
     await act(async () => openReport.click())
-    expect(document.querySelector('[role="dialog"]')).not.toBeNull()
+    expect(document.querySelector('[role="dialog"] .rr b')?.textContent).toBe(
+      name,
+    )
     fetch.mockRejectedValue(failure(503))
     await act(async () => {
       await client.refetchQueries({

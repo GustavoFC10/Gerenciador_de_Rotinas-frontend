@@ -187,6 +187,8 @@ describe('relatório PDF de Processos', () => {
     expect(pdf.startsWith('%PDF-')).toBe(true)
     for (const content of [
       '/Subtype /Image',
+      'Abertura de empresa para',
+      'Saída de cliente para EMPRESA QUE ENCERROU',
       'EMPRESA 64 NOME COMPLETO',
       'SOCIEDADE DE CONSULTORIA',
       'Ana Silva',

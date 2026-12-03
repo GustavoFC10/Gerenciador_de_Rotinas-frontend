@@ -686,10 +686,7 @@
   font-size: 15px;
   font-weight: 700;
   color: var(--text-strong);
-  text-transform: uppercase;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 .processes-module .prow .t small {
   display: block;
@@ -1401,10 +1398,7 @@
   display: block;
   font-weight: 700;
   color: var(--text-strong);
-  text-transform: uppercase;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 .processes-module .lrow .nm small {
   display: block;
@@ -2199,7 +2193,6 @@
   font-weight: 900;
   letter-spacing: -0.02em;
   color: var(--text-strong);
-  text-transform: uppercase;
   overflow-wrap: anywhere;
 }
 .processes-module .phead .prog {
@@ -3037,18 +3030,7 @@
   display: block;
   font-weight: 700;
   color: var(--text-strong);
-  text-transform: uppercase;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.processes-module .mrow .nm small {
-  display: block;
-  font-size: 12px;
-  color: var(--text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 .processes-module .mrow .badge {
   min-width: 0;
@@ -3553,15 +3535,7 @@
   font-size: 14px;
   font-weight: 700;
   color: var(--text-strong);
-  text-transform: uppercase;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.processes-module .rr small {
-  display: block;
-  font-size: 12px;
-  color: var(--text-muted);
+  overflow-wrap: anywhere;
 }
 .processes-module .rr > span {
   font-weight: 800;
@@ -3717,6 +3691,7 @@
   font-weight: 900;
   letter-spacing: -0.02em;
   color: var(--text-strong);
+  overflow-wrap: anywhere;
 }
 .processes-module .modal form {
   padding: 12px 24px 24px;

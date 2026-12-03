@@ -2,6 +2,7 @@ import type {
   ProcessCatalog,
   ProcessStatus,
   ProcessSummary,
+  ProcessTypeId,
 } from '../types/processes'
 import { formatProcessMoney } from './processMoney'
 
@@ -28,6 +29,13 @@ export function processStatus(process: Pick<ProcessSummary, 'status'>) {
 
 export function processTypeName(catalog: ProcessCatalog, tipo: string) {
   return catalog.types.find((type) => type.id === tipo)?.nome ?? tipo
+}
+
+export function formatProcessName(
+  catalog: ProcessCatalog,
+  { tipo, empresa }: { tipo?: ProcessTypeId; empresa: string },
+) {
+  return `${tipo ? processTypeName(catalog, tipo) : 'Processo'} para ${empresa}`
 }
 
 export function formatProcessDate(
