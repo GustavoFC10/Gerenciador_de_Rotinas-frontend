@@ -38,6 +38,9 @@ const TeamModulePage = lazy(() => import('./pages/TeamModulePage'))
 const ProcessesPage = lazy(() => import('./pages/processes/ProcessesPage'))
 const CompaniesModulePage = lazy(() => import('./pages/CompaniesModulePage'))
 const HonorariosPage = lazy(() => import('./pages/honorarios/HonorariosPage'))
+const CalculadoraPage = lazy(
+  () => import('./pages/calculadora/CalculadoraModulePage'),
+)
 
 function App() {
   const { activeMembership, isAuthenticated, isInitializing, session } =
@@ -104,6 +107,17 @@ function App() {
 
   if (location.pathname === ROUTES.LOGIN) {
     return <LoginPage />
+  }
+
+  if (
+    location.pathname === ROUTES.CALCULADORA ||
+    location.pathname.startsWith(`${ROUTES.CALCULADORA}/`)
+  ) {
+    return (
+      <Suspense fallback={<LoadingState message="Carregando Calculadora…" />}>
+        <CalculadoraPage />
+      </Suspense>
+    )
   }
 
   return (

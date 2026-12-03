@@ -11,6 +11,7 @@ export const ROUTES = {
   HUB_PROFILE: '/hub/perfil',
   PROCESSES: '/processos',
   HONORARIOS: '/honorarios',
+  CALCULADORA: '/calculadora',
   COMPANY_REGISTRY: '/cadastro-empresas',
   COMPANY_REGISTRY_CREATE: '/cadastro-empresas/nova',
   COMPANY_REGISTRY_DETAILS: '/cadastro-empresas/:companyId',
