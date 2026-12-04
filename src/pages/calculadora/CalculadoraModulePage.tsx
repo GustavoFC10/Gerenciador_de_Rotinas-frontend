@@ -1,36 +1,70 @@
-import { useEffect, useState } from 'react'
+import { useLocation } from 'react-router'
 
-import { useAuth } from '../../hooks/useAuth'
+import { ROUTES } from '../../constants/routes'
+import SidebarWorkspaceLayout from '../../layouts/SidebarWorkspaceLayout'
+import { calculatorHashes } from './calculatorHashes'
+import { CalculoFooter } from './source/components/Footer'
 import { InicioPage } from './source/pages/InicioPage'
 import { LucroPresumidoPage } from './source/pages/LucroPresumidoPage'
 import { LucroRealPage } from './source/pages/LucroRealPage'
 import { SimplesNacionalPage } from './source/pages/SimplesNacional'
+import './source/pages/Simulador.css'
 
-function getCalculatorPath(): string {
-  const hashPath = window.location.hash.replace(/^#/, '')
-  return hashPath.startsWith('/')
-    ? hashPath
-    : hashPath
-      ? `/${hashPath}`
-      : '/app'
-}
+const sections = [
+  {
+    hash: calculatorHashes.home,
+    label: 'Início',
+    icon: 'home',
+    Page: InicioPage,
+  },
+  {
+    hash: calculatorHashes.simplesNacional,
+    label: 'Simples Nacional',
+    icon: 'chart',
+    Page: SimplesNacionalPage,
+  },
+  {
+    hash: calculatorHashes.lucroPresumido,
+    label: 'Lucro Presumido',
+    icon: 'chart',
+    Page: LucroPresumidoPage,
+  },
+  {
+    hash: calculatorHashes.lucroReal,
+    label: 'Lucro Real',
+    icon: 'chart',
+    Page: LucroRealPage,
+  },
+] as const
 
 export default function CalculadoraModulePage() {
-  const { logout } = useAuth()
-  const [path, setPath] = useState(getCalculatorPath)
+  const { hash, search } = useLocation()
+  const sectionPath = hash.replace(/^#\/?/, '')
+  const activeSection =
+    sections.find((section) => section.hash.slice(2) === sectionPath) ??
+    sections[0]
+  const { Page } = activeSection
 
-  useEffect(() => {
-    const handleHashChange = () => setPath(getCalculatorPath())
-    window.addEventListener('hashchange', handleHashChange)
-    return () => window.removeEventListener('hashchange', handleHashChange)
-  }, [])
-
-  const pageProps = { canOpenAdmin: false, onLogout: logout }
-
-  if (path === '/simples-nacional')
-    return <SimplesNacionalPage {...pageProps} />
-  if (path === '/lucro-presumido') return <LucroPresumidoPage {...pageProps} />
-  if (path === '/lucro-real') return <LucroRealPage {...pageProps} />
-
-  return <InicioPage {...pageProps} />
+  return (
+    <SidebarWorkspaceLayout
+      idPrefix="calculadora"
+      title="Calculadora"
+      home={ROUTES.CALCULADORA}
+      icon="calculator"
+      links={sections.map((section) => ({
+        to: { search, hash: section.hash },
+        label: section.label,
+        icon: section.icon,
+        current: section === activeSection,
+      }))}
+      mainClassName="calculator-content"
+      mobileHeaderOnly
+    >
+      {Page !== InicioPage && (
+        <h1 className="sr-only">{activeSection.label}</h1>
+      )}
+      <Page />
+      <CalculoFooter />
+    </SidebarWorkspaceLayout>
+  )
 }
