@@ -1,3 +1,5 @@
+import Button from '../../../../../components/ui/Button'
+import Card from '../../../../../components/ui/Card'
 import { NumericInput } from '../shared/NumericInput'
 import { useState, type ChangeEvent } from 'react'
 import type {
@@ -5,8 +7,10 @@ import type {
   CreditoFixo,
   DespesaVariavel,
 } from '../../types/calculo'
-import { ChevronDown, Settings } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 import { TaxSettings } from '../TaxSettings/TaxSettings'
+import { TaxSettingsButton } from '../TaxSettings/TaxSettingsButton'
+import { SettingsToggleButton } from '../shared/SettingsToggleButton'
 import { CompositeExpenses } from '../CompositeExpenses/CompositeExpenses'
 
 type Props = {
@@ -57,8 +61,8 @@ export function CalculoForm({
   const [anexoFocused, setAnexoFocused] = useState(false)
 
   return (
-    <section className="sectionentradas">
-      <h2>Dados de Entrada</h2>
+    <Card className="sectionentradas overflow-visible">
+      <h2 className="app-section-title">Dados de Entrada</h2>
 
       <div className="grid-form-4">
         <div className="form-field">
@@ -109,27 +113,12 @@ export function CalculoForm({
               onChange={onChange}
               style={{ paddingRight: 44, width: '100%' }} // Garante que o input ocupe toda a largura do container
             />
-            <button
-              type="button"
+            <SettingsToggleButton
+              label="Despesas compostas"
+              pressed={compositeExpensesOpen}
               onClick={() => setCompositeExpensesOpen(!compositeExpensesOpen)}
-              aria-label="Abrir Despesas Compostas"
-              style={{
-                position: 'absolute',
-                top: '50%',
-                right: 10,
-                transform: 'translateY(-50%)',
-                border: 'none',
-                background: 'transparent',
-                padding: 6,
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'var(--primary)',
-              }}
-            >
-              <Settings size={18} />
-            </button>
+              className="absolute right-1.5 top-1/2 -translate-y-1/2"
+            />
           </div>
         </div>
       </div>
@@ -149,42 +138,10 @@ export function CalculoForm({
       )}
 
       {/* BOTÃO: Configurações Tributárias (Expansível) */}
-      <button
-        type="button"
+      <TaxSettingsButton
+        open={taxSettingsOpen}
         onClick={() => setTaxSettingsOpen(!taxSettingsOpen)}
-        style={{
-          marginTop: 24,
-          width: '100%',
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          padding: '12px 16px',
-          border: '1px solid var(--border)',
-          borderRadius: 12,
-          background: 'var(--background)',
-          color: 'var(--primary)',
-          fontWeight: 600,
-          fontSize: '14px',
-          cursor: 'pointer',
-          transition: 'all 0.2s ease',
-        }}
-        onMouseEnter={(e) => {
-          if (e.currentTarget) e.currentTarget.style.backgroundColor = '#f0f4f8'
-        }}
-        onMouseLeave={(e) => {
-          if (e.currentTarget)
-            e.currentTarget.style.backgroundColor = 'var(--background)'
-        }}
-      >
-        <span> Configurações Tributárias</span>
-        <ChevronDown
-          size={18}
-          style={{
-            transform: taxSettingsOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-            transition: 'transform 0.2s ease',
-          }}
-        />
-      </button>
+      />
 
       {taxSettingsOpen && (
         <TaxSettings
@@ -199,7 +156,7 @@ export function CalculoForm({
       <div style={{ marginTop: 20, position: 'relative', width: '100%' }}>
         <select
           id="anexo"
-          className="select"
+          className="select ui-control h-auto"
           name="anexo"
           value={form.anexo}
           onChange={onChange}
@@ -213,7 +170,9 @@ export function CalculoForm({
             padding: '12px 40px 12px 16px',
             border: '1px solid var(--border)',
             borderRadius: 12,
-            background: anexoHovered ? '#f0f4f8' : 'var(--background)',
+            background: anexoHovered
+              ? 'var(--color-control-hover-bg)'
+              : 'var(--background)',
             color: 'var(--primary)',
             fontWeight: 600,
             fontSize: '14px',
@@ -255,18 +214,19 @@ export function CalculoForm({
       </div>
 
       {error ? (
-        <p style={{ marginTop: 12, color: '#b91c1c' }}>{error}</p>
+        <p style={{ marginTop: 12, color: 'var(--status-error-text)' }}>
+          {error}
+        </p>
       ) : null}
 
-      <button
-        className="btn"
-        type="button"
+      <Button
+        tone="primary"
+        className="mt-5 w-full"
         onClick={onCalculate}
         disabled={loading}
-        style={{ marginTop: 20 }}
       >
         {loading ? 'Calculando...' : 'Calcular'}
-      </button>
-    </section>
+      </Button>
+    </Card>
   )
 }

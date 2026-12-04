@@ -208,7 +208,7 @@ export default function HonorariosLayout({
               >
                 <NavigationIcon
                   name="refresh"
-                  className={isRefreshing ? 'animate-spin' : ''}
+                  className={`size-5 ${isRefreshing ? 'motion-safe:animate-spin' : ''}`}
                 />
                 <span className="hidden sm:inline">Atualizar</span>
               </Button>

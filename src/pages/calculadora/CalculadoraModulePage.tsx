@@ -2,8 +2,8 @@ import { useLocation } from 'react-router'
 
 import { ROUTES } from '../../constants/routes'
 import SidebarWorkspaceLayout from '../../layouts/SidebarWorkspaceLayout'
+import WorkspaceBar from '../../layouts/WorkspaceBar'
 import { calculatorHashes } from './calculatorHashes'
-import { CalculoFooter } from './source/components/Footer'
 import { InicioPage } from './source/pages/InicioPage'
 import { LucroPresumidoPage } from './source/pages/LucroPresumidoPage'
 import { LucroRealPage } from './source/pages/LucroRealPage'
@@ -61,10 +61,11 @@ export default function CalculadoraModulePage() {
       mobileHeaderOnly
     >
       {Page !== InicioPage && (
-        <h1 className="sr-only">{activeSection.label}</h1>
+        <div className="container">
+          <WorkspaceBar title={activeSection.label} />
+        </div>
       )}
       <Page />
-      <CalculoFooter />
     </SidebarWorkspaceLayout>
   )
 }

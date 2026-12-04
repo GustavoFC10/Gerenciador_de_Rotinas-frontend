@@ -1,5 +1,7 @@
+import Button from '../../../../../components/ui/Button'
+import Card from '../../../../../components/ui/Card'
 import { NumericInput } from '../shared/NumericInput'
-import { useState, type ChangeEvent } from 'react'
+import type { ChangeEvent } from 'react'
 import type {
   CalculoFormState,
   CreditoFixo,
@@ -7,8 +9,10 @@ import type {
   PresuncaoIRPJItem,
   PresuncaoCSLLItem,
 } from '../../types/calculo'
-import { ChevronDown, Settings } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 import { TaxSettings } from '../TaxSettings/TaxSettings'
+import { TaxSettingsButton } from '../TaxSettings/TaxSettingsButton'
+import { SettingsToggleButton } from '../shared/SettingsToggleButton'
 import { CompositeExpenses } from '../CompositeExpenses/CompositeExpenses'
 import { PresuncaoIRPJItemComponent } from '../PresuncaoAvancada/PresuncaoIRPJItem'
 import { PresuncaoCSLLItemComponent } from '../PresuncaoAvancada/PresuncaoCSLLItem'
@@ -104,14 +108,9 @@ export function LucroPresumidoForm({
   onCalculate,
   loading,
 }: Props) {
-  const [presuncaoIRPJFocused, setPresuncaoIRPJFocused] = useState(false)
-  const [presuncaoIRPJHovered, setPresuncaoIRPJHovered] = useState(false)
-  const [presuncaoCSLLFocused, setPresuncaoCSLLFocused] = useState(false)
-  const [presuncaoCSLLHovered, setPresuncaoCSLLHovered] = useState(false)
-
   return (
-    <section className="sectionentradas">
-      <h2>Dados de Entrada</h2>
+    <Card className="sectionentradas overflow-visible">
+      <h2 className="app-section-title">Dados de Entrada</h2>
 
       <div className="grid-form-4">
         <div className="form-field">
@@ -145,27 +144,12 @@ export function LucroPresumidoForm({
               readOnly={compositeExpensesOpen}
               style={{ paddingRight: 44, width: '100%' }}
             />
-            <button
-              type="button"
+            <SettingsToggleButton
+              label="Despesas compostas"
+              pressed={compositeExpensesOpen}
               onClick={() => setCompositeExpensesOpen(!compositeExpensesOpen)}
-              aria-label="Abrir Despesas Compostas"
-              style={{
-                position: 'absolute',
-                top: '50%',
-                right: 10,
-                transform: 'translateY(-50%)',
-                border: 'none',
-                background: 'transparent',
-                padding: 6,
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'var(--primary)',
-              }}
-            >
-              <Settings size={18} />
-            </button>
+              className="absolute right-1.5 top-1/2 -translate-y-1/2"
+            />
           </div>
         </div>
       </div>
@@ -183,41 +167,10 @@ export function LucroPresumidoForm({
         />
       )}
 
-      <button
-        type="button"
+      <TaxSettingsButton
+        open={taxSettingsOpen}
         onClick={() => setTaxSettingsOpen(!taxSettingsOpen)}
-        style={{
-          marginTop: 24,
-          width: '100%',
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          padding: '12px 16px',
-          border: '1px solid var(--border)',
-          borderRadius: 12,
-          background: 'var(--background)',
-          color: 'var(--primary)',
-          fontWeight: 600,
-          fontSize: '14px',
-          cursor: 'pointer',
-          transition: 'all 0.2s ease',
-        }}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.backgroundColor = '#f0f4f8'
-        }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.backgroundColor = 'var(--background)'
-        }}
-      >
-        <span>Configurações Tributárias</span>
-        <ChevronDown
-          size={18}
-          style={{
-            transform: taxSettingsOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-            transition: 'transform 0.2s ease',
-          }}
-        />
-      </button>
+      />
 
       {taxSettingsOpen && (
         <TaxSettings
@@ -246,28 +199,20 @@ export function LucroPresumidoForm({
           <div style={{ position: 'relative' }}>
             <select
               id="PresuncaoIRPJ"
-              className="select"
+              className="peer select ui-control h-auto bg-[var(--background)] enabled:cursor-pointer enabled:hover:bg-[var(--color-control-hover-bg)]"
               name="PresuncaoIRPJ"
               value={irpjOpen ? '' : form.PresuncaoIRPJ}
               onChange={onChange}
               required
               disabled={irpjOpen}
-              onFocus={() => setPresuncaoIRPJFocused(true)}
-              onBlur={() => setPresuncaoIRPJFocused(false)}
-              onMouseEnter={() => setPresuncaoIRPJHovered(true)}
-              onMouseLeave={() => setPresuncaoIRPJHovered(false)}
               style={{
                 width: '100%',
                 padding: '12px 68px 12px 16px',
                 border: '1px solid var(--border)',
                 borderRadius: 12,
-                background: presuncaoIRPJHovered
-                  ? '#f0f4f8'
-                  : 'var(--background)',
                 color: 'var(--primary)',
                 fontWeight: 600,
                 fontSize: '14px',
-                cursor: 'pointer',
                 transition: 'all 0.2s ease',
                 appearance: 'none',
                 outline: 'none',
@@ -280,40 +225,18 @@ export function LucroPresumidoForm({
               <option value="0.32">32%</option>
             </select>
 
-            {/* Engrenagem */}
-            <button
-              type="button"
+            <SettingsToggleButton
+              label="Presunção avançada de IRPJ"
+              pressed={irpjOpen}
               onClick={() => setIrpjOpen(!irpjOpen)}
-              style={{
-                position: 'absolute',
-                right: 36,
-                top: '50%',
-                transform: 'translateY(-50%)',
-                background: 'none',
-                border: 'none',
-                cursor: 'pointer',
-                padding: 0,
-                color: irpjOpen ? 'var(--primary)' : '#6b7280',
-                display: 'flex',
-                alignItems: 'center',
-              }}
-            >
-              <Settings size={14} />
-            </button>
+              variant="secondary"
+              className="absolute right-8 top-1/2 -translate-y-1/2"
+            />
 
             <ChevronDown
               size={18}
-              style={{
-                position: 'absolute',
-                right: 12,
-                top: '50%',
-                transform: presuncaoIRPJFocused
-                  ? 'translateY(-50%) rotate(180deg)'
-                  : 'translateY(-50%) rotate(0deg)',
-                transition: 'transform 0.2s ease',
-                pointerEvents: 'none',
-                color: 'var(--primary)',
-              }}
+              aria-hidden="true"
+              className="calculator-select-chevron absolute right-3 top-1/2 -translate-y-1/2 text-[var(--primary)] transition-transform peer-focus:rotate-180 motion-reduce:transition-none"
             />
           </div>
 
@@ -361,28 +284,20 @@ export function LucroPresumidoForm({
           <div style={{ position: 'relative' }}>
             <select
               id="PresuncaoCSLL"
-              className="select"
+              className="peer select ui-control h-auto bg-[var(--background)] enabled:cursor-pointer enabled:hover:bg-[var(--color-control-hover-bg)]"
               name="PresuncaoCSLL"
               value={csllOpen ? '' : form.PresuncaoCSLL}
               onChange={onChange}
               required
               disabled={csllOpen}
-              onFocus={() => setPresuncaoCSLLFocused(true)}
-              onBlur={() => setPresuncaoCSLLFocused(false)}
-              onMouseEnter={() => setPresuncaoCSLLHovered(true)}
-              onMouseLeave={() => setPresuncaoCSLLHovered(false)}
               style={{
                 width: '100%',
                 padding: '12px 68px 12px 16px',
                 border: '1px solid var(--border)',
                 borderRadius: 12,
-                background: presuncaoCSLLHovered
-                  ? '#f0f4f8'
-                  : 'var(--background)',
                 color: 'var(--primary)',
                 fontWeight: 600,
                 fontSize: '14px',
-                cursor: 'pointer',
                 transition: 'all 0.2s ease',
                 appearance: 'none',
                 outline: 'none',
@@ -393,40 +308,18 @@ export function LucroPresumidoForm({
               <option value="0.32">32%</option>
             </select>
 
-            {/* Engrenagem */}
-            <button
-              type="button"
+            <SettingsToggleButton
+              label="Presunção avançada de CSLL"
+              pressed={csllOpen}
               onClick={() => setCsllOpen(!csllOpen)}
-              style={{
-                position: 'absolute',
-                right: 36,
-                top: '50%',
-                transform: 'translateY(-50%)',
-                background: 'none',
-                border: 'none',
-                cursor: 'pointer',
-                padding: 0,
-                color: csllOpen ? 'var(--primary)' : '#6b7280',
-                display: 'flex',
-                alignItems: 'center',
-              }}
-            >
-              <Settings size={14} />
-            </button>
+              variant="secondary"
+              className="absolute right-8 top-1/2 -translate-y-1/2"
+            />
 
             <ChevronDown
               size={18}
-              style={{
-                position: 'absolute',
-                right: 12,
-                top: '50%',
-                transform: presuncaoCSLLFocused
-                  ? 'translateY(-50%) rotate(180deg)'
-                  : 'translateY(-50%) rotate(0deg)',
-                transition: 'transform 0.2s ease',
-                pointerEvents: 'none',
-                color: 'var(--primary)',
-              }}
+              aria-hidden="true"
+              className="calculator-select-chevron absolute right-3 top-1/2 -translate-y-1/2 text-[var(--primary)] transition-transform peer-focus:rotate-180 motion-reduce:transition-none"
             />
           </div>
 
@@ -471,18 +364,19 @@ export function LucroPresumidoForm({
       </div>
 
       {error ? (
-        <p style={{ marginTop: 12, color: '#b91c1c' }}>{error}</p>
+        <p style={{ marginTop: 12, color: 'var(--status-error-text)' }}>
+          {error}
+        </p>
       ) : null}
 
-      <button
-        className="btn"
-        type="button"
+      <Button
+        tone="primary"
+        className="mt-5 w-full"
         onClick={onCalculate}
         disabled={loading}
-        style={{ marginTop: 20 }}
       >
         {loading ? 'Calculando...' : 'Calcular'}
-      </button>
-    </section>
+      </Button>
+    </Card>
   )
 }

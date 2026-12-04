@@ -1,29 +1,29 @@
 import { ChevronRight } from 'lucide-react'
 import { Link, useLocation } from 'react-router'
 
+import Card from '../../../../components/ui/Card'
+import {
+  buttonTone,
+  controlSize,
+  focusRing,
+} from '../../../../constants/designTokens'
 import { calculatorHashes } from '../../calculatorHashes'
 
 const regimes = [
   {
     hash: calculatorHashes.simplesNacional,
-    iconColor: '#2563eb',
-    iconBg: '#eff6ff',
     title: 'Simples Nacional',
     description:
       'Ideal para micro e pequenas empresas. Arrecadação unificada de tributos com alíquotas progressivas divididas por anexos e faixas de faturamento.',
   },
   {
     hash: calculatorHashes.lucroPresumido,
-    iconColor: '#2563eb',
-    iconBg: '#eff6ff',
     title: 'Lucro Presumido',
     description:
       'Regime simplificado para determinar a base de cálculo do IRPJ e da CSLL através de percentuais fixos pré-definidos pela legislação.',
   },
   {
     hash: calculatorHashes.lucroReal,
-    iconColor: '#2563eb',
-    iconBg: '#eff6ff',
     title: 'Lucro Real',
     description:
       'Regime obrigatório para grandes faturamentos, onde a tributação é calculada com base no lucro líquido real gerado pela empresa no período.',
@@ -55,7 +55,7 @@ export function InicioPage() {
       <div className="inicio-grid">
         {regimes.map((regime) => {
           return (
-            <div key={regime.hash} className="inicio-card">
+            <Card key={regime.hash} className="inicio-card">
               <div className="inicio-card-header">
                 <h2 className="inicio-card-title">{regime.title}</h2>
               </div>
@@ -64,12 +64,12 @@ export function InicioPage() {
 
               <Link
                 to={{ search, hash: regime.hash }}
-                className="inicio-card-btn"
+                className={`ui-button ${controlSize.md} ${buttonTone.primary} ${focusRing} mt-auto w-full`}
               >
                 Simular Cenário
                 <ChevronRight size={16} />
               </Link>
-            </div>
+            </Card>
           )
         })}
       </div>

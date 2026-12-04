@@ -1,5 +1,6 @@
 import { useState, type RefObject } from 'react'
 import { Download } from 'lucide-react'
+import Button from '../../../../components/ui/Button'
 import { downloadResultsPdf } from '../utils/downloadResultsPdf'
 
 type Props = {
@@ -32,9 +33,7 @@ export function ResultsPdfButton({ targetRef, fileName }: Props) {
 
   return (
     <div className="results-export-row">
-      <button
-        className="results-export-btn"
-        type="button"
+      <Button
         onClick={() => void handleDownload()}
         disabled={isDownloading}
         title="Baixar PDF dos resultados"
@@ -43,7 +42,7 @@ export function ResultsPdfButton({ targetRef, fileName }: Props) {
         <span>
           {isDownloading ? 'Preparando PDF...' : 'Baixar PDF dos resultados'}
         </span>
-      </button>
+      </Button>
       {message ? <p className="results-export-message">{message}</p> : null}
     </div>
   )

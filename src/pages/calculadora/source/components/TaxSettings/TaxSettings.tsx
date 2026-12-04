@@ -1,7 +1,8 @@
 import { NumericInput } from '../shared/NumericInput'
 import type { ChangeEvent } from 'react'
 import { useState } from 'react'
-import { ChevronDown, Settings } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
+import { SettingsToggleButton } from '../shared/SettingsToggleButton'
 import type { DespesaVariavel } from '../../types/calculo'
 import {
   DEFAULT_ALIQUOTA_CBS_INPUT,
@@ -20,7 +21,7 @@ type Props = {
   ) => void
   removeDespesaVariavel?: (id: number) => void
   addDespesaVariavel?: () => void
-  showGear?: boolean // 👈 nova prop, default true
+  showGear?: boolean
   faturamentoAvancadoOpen?: boolean
   onFaturamentoAvancadoOpenChange?: (open: boolean) => void
 }
@@ -33,7 +34,7 @@ export function TaxSettings({
   handleDespesaVariavelChange,
   removeDespesaVariavel,
   addDespesaVariavel,
-  showGear = true, // 👈 default true, só o CalculoForm passa false
+  showGear = true,
   faturamentoAvancadoOpen,
   onFaturamentoAvancadoOpenChange,
 }: Props) {
@@ -62,7 +63,7 @@ export function TaxSettings({
           margin: '0 0 16px 0',
           fontSize: '14px',
           fontWeight: 700,
-          color: '#334155',
+          color: 'var(--color-text-strong)',
           textTransform: 'uppercase',
           letterSpacing: '0.08em',
         }}
@@ -70,95 +71,77 @@ export function TaxSettings({
         Configurações Tributárias
       </h3>
 
-      <p style={{ margin: '0 0 14px 0', fontSize: '12px', color: '#6b7280' }}>
+      <p
+        style={{
+          margin: '0 0 14px 0',
+          fontSize: '12px',
+          color: 'var(--color-text-muted)',
+        }}
+      >
         Defina os parâmetros que alteram as regras do cálculo
       </p>
 
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+          gridTemplateColumns:
+            'repeat(auto-fit, minmax(min(100%, 200px), 1fr))',
           gap: 12,
           width: '100%',
         }}
       >
-        <div className="field">
-          <label htmlFor="aliquotaCBS">Alíquota do CBS</label>
-          <div className="input-wrapper">
-            <NumericInput
-              kind="percent"
-              className="input"
-              id="aliquotaCBS"
-              name="aliquotaCBS"
-              type="text"
-              inputMode="decimal"
-              value={aliquotaCBS}
-              onChange={onChange}
-              placeholder={DEFAULT_ALIQUOTA_CBS_INPUT}
-            />
-          </div>
+        <div className="ui-field">
+          <label className="ui-field-label font-semibold" htmlFor="aliquotaCBS">
+            Alíquota do CBS
+          </label>
+          <NumericInput
+            kind="percent"
+            className="font-medium tabular-nums"
+            id="aliquotaCBS"
+            name="aliquotaCBS"
+            value={aliquotaCBS}
+            onChange={onChange}
+            placeholder={DEFAULT_ALIQUOTA_CBS_INPUT}
+          />
         </div>
 
-        <div className="field" style={{ width: '100%' }}>
-          <label htmlFor="reducao">Estratégia de Redução</label>
-          <div
-            className="input-wrapper"
-            style={{ position: 'relative', width: '100%' }}
-          >
+        <div className="ui-field">
+          <label className="ui-field-label font-semibold" htmlFor="reducao">
+            Estratégia de Redução
+          </label>
+          <div className="relative">
             <select
-              className="select"
+              className={`ui-control appearance-none ${showGear ? 'pr-16' : 'pr-8'}`}
               id="reducao"
               name="reducao"
               value={despesasOpen ? '' : reducao}
               onChange={onChange}
               disabled={despesasOpen}
-              style={{
-                appearance: 'none',
-                paddingRight: showGear ? 56 : 32, // 👈 ajusta padding se não tem engrenagem
-                width: '100%',
-              }}
             >
-              <option value="">Estratégia de Redução</option>
+              <option value="">
+                {despesasOpen
+                  ? 'Redução por faturamento'
+                  : 'Estratégia de Redução'}
+              </option>
               {REDUCAO_OPTIONS.map((option) => (
                 <option key={option.value} value={option.value}>
                   {option.label}
                 </option>
               ))}
             </select>
-
-            {/* 👈 Engrenagem só aparece se showGear=true */}
             {showGear && (
-              <button
-                type="button"
+              <SettingsToggleButton
+                label="Redução por faturamento"
+                pressed={despesasOpen}
                 onClick={() => setDespesasOpen(!despesasOpen)}
-                style={{
-                  position: 'absolute',
-                  right: 28,
-                  top: '50%',
-                  transform: 'translateY(-50%)',
-                  background: 'none',
-                  border: 'none',
-                  cursor: 'pointer',
-                  padding: 0,
-                  color: despesasOpen ? 'var(--primary)' : '#6b7280',
-                  display: 'flex',
-                  alignItems: 'center',
-                }}
-              >
-                <Settings size={14} />
-              </button>
+                variant="secondary"
+                className="absolute right-6 top-1/2 -translate-y-1/2"
+              />
             )}
-
             <ChevronDown
               size={14}
-              style={{
-                position: 'absolute',
-                right: 8,
-                top: '50%',
-                transform: 'translateY(-50%)',
-                pointerEvents: 'none',
-                color: '#6b7280',
-              }}
+              aria-hidden="true"
+              className="calculator-select-chevron absolute right-2 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]"
             />
           </div>
         </div>
@@ -199,7 +182,7 @@ export function TaxSettings({
                       <label
                         style={{
                           fontSize: '11px',
-                          color: '#6b7280',
+                          color: 'var(--color-text-muted)',
                           fontWeight: 500,
                         }}
                       >
@@ -235,7 +218,7 @@ export function TaxSettings({
                         htmlFor={`reducao-fornecedor-${item.id}`}
                         style={{
                           fontSize: '11px',
-                          color: '#6b7280',
+                          color: 'var(--color-text-muted)',
                           fontWeight: 500,
                         }}
                       >
@@ -244,7 +227,7 @@ export function TaxSettings({
                       <div style={{ position: 'relative' }}>
                         <select
                           id={`reducao-fornecedor-${item.id}`}
-                          className="select"
+                          className="select ui-control"
                           value={item.reducaoFornecedor}
                           onChange={(e: ChangeEvent<HTMLSelectElement>) =>
                             handleDespesaVariavelChange(
@@ -275,7 +258,7 @@ export function TaxSettings({
                             top: '50%',
                             transform: 'translateY(-50%)',
                             pointerEvents: 'none',
-                            color: '#6b7280',
+                            color: 'var(--color-text-muted)',
                           }}
                         />
                       </div>
@@ -287,10 +270,10 @@ export function TaxSettings({
                       disabled={despesasVariaveis.length === 1}
                       style={{
                         padding: '8px 12px',
-                        border: '1px solid #fca5a5',
+                        border: '1px solid var(--status-error-border)',
                         borderRadius: 6,
-                        background: '#fee2e2',
-                        color: '#dc2626',
+                        background: 'var(--status-error-soft-bg)',
+                        color: 'var(--status-error-text)',
                         fontWeight: 600,
                         fontSize: '13px',
                         cursor:

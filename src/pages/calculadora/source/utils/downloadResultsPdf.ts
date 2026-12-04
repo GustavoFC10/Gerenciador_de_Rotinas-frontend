@@ -13,7 +13,9 @@ export async function downloadResultsPdf({
   ])
 
   const canvas = await html2canvas(element, {
-    backgroundColor: '#f5f9fd',
+    backgroundColor: getComputedStyle(element)
+      .getPropertyValue('--color-panel-soft-bg')
+      .trim(),
     scale: Math.min(window.devicePixelRatio || 1, 2),
     useCORS: true,
   })

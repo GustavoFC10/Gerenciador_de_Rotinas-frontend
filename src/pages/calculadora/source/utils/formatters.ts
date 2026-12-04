@@ -44,16 +44,30 @@ export function formatCurrencyInput(value: string): string {
 
 export function formatAliquotaPercentInput(value: string): string {
   const sign = value.trimStart().startsWith('-') ? '-' : ''
-  const raw = value.replace(/[^\d.,]/g, '').replace(/\./g, ',')
+  let raw = value.replace(/[^\d.,]/g, '')
   if (!raw) {
     return ''
   }
 
-  const [integer, ...decimalParts] = raw.split(',')
+  if (/^\d{1,3}(?:\.\d{3})+,\d*$/.test(raw)) {
+    raw = raw.replace(/\./g, '')
+  } else if (/^\d{1,3}(?:,\d{3})+\.\d*$/.test(raw)) {
+    raw = raw.replace(/,/g, '')
+  }
+
+  const [integer, ...decimalParts] = raw.split(/[.,]/)
   const whole = integer.replace(/^0+(?=\d)/, '') || '0'
   // Keep a trailing comma and zeros so that the user can finish editing decimals.
   const decimal = decimalParts.length
     ? `,${decimalParts.join('').slice(0, 4)}`
     : ''
   return `${sign}${whole}${decimal}%`
+}
+
+export function formatAliquotaPercentDisplay(value: string): string {
+  const formatted = formatAliquotaPercentInput(value)
+  if (!formatted) return ''
+
+  const [integer, decimal = ''] = formatted.slice(0, -1).split(',')
+  return `${integer},${decimal.padEnd(2, '0')}`
 }

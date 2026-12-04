@@ -1,3 +1,5 @@
+import Button from '../../../../../components/ui/Button'
+import Card from '../../../../../components/ui/Card'
 import type { ChangeEvent } from 'react'
 import type { ReportFormState } from '../../types/calculo'
 
@@ -17,7 +19,7 @@ export function ReportForm({
   message,
 }: Props) {
   return (
-    <section className="sectionentradas">
+    <Card className="sectionentradas overflow-visible">
       <h2>Geração de Relatório</h2>
 
       <div className="grid-form-4">
@@ -25,7 +27,7 @@ export function ReportForm({
           <label htmlFor="nomeEmpresario">Nome do empresário</label>
           <input
             id="nomeEmpresario"
-            className="input"
+            className="input ui-control"
             name="nomeEmpresario"
             value={reportForm.nomeEmpresario}
             onChange={onChange}
@@ -37,7 +39,7 @@ export function ReportForm({
           <label htmlFor="nomeEmpresa">Nome da empresa</label>
           <input
             id="nomeEmpresa"
-            className="input"
+            className="input ui-control"
             name="nomeEmpresa"
             value={reportForm.nomeEmpresa}
             onChange={onChange}
@@ -49,7 +51,7 @@ export function ReportForm({
           <label htmlFor="data">Data</label>
           <input
             id="data"
-            className="input"
+            className="input ui-control"
             name="data"
             type="date"
             value={reportForm.data}
@@ -62,7 +64,7 @@ export function ReportForm({
           <label htmlFor="local">Local</label>
           <input
             id="local"
-            className="input"
+            className="input ui-control"
             name="local"
             value={reportForm.local}
             onChange={onChange}
@@ -80,7 +82,7 @@ export function ReportForm({
           <label htmlFor="nomeAssinante">Nome do assinante</label>
           <input
             id="nomeAssinante"
-            className="input"
+            className="input ui-control"
             name="nomeAssinante"
             value={reportForm.nomeAssinante}
             onChange={onChange}
@@ -92,7 +94,7 @@ export function ReportForm({
           <label htmlFor="funcaoAssinante">Função do assinante</label>
           <input
             id="funcaoAssinante"
-            className="input"
+            className="input ui-control"
             name="funcaoAssinante"
             value={reportForm.funcaoAssinante}
             onChange={onChange}
@@ -101,17 +103,16 @@ export function ReportForm({
         </div>
       </div>
 
-      <button
-        className="btn"
-        type="button"
+      <Button
+        tone="primary"
+        className="mt-5 w-full"
         onClick={onSubmit}
         disabled={loading}
-        style={{ marginTop: 20 }}
       >
         {loading ? 'Gerando relatorio...' : 'Gerar e Baixar Relatorio'}
-      </button>
+      </Button>
 
       {message ? <p style={{ marginTop: 12 }}>{message}</p> : null}
-    </section>
+    </Card>
   )
 }
