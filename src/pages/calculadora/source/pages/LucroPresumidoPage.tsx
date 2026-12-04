@@ -1,5 +1,4 @@
 import { useRef, useState, type ChangeEvent } from 'react'
-import { CalculoHeader } from '../components/Header'
 import { LucroPresumidoForm } from '../components/Forms/LucroPresumidoForm'
 import { ResultadoLucroPresumido } from '../components/ResultGrid/ResultadoLucroPresumido'
 import { ReportForm } from '../components/Forms/ReportForm'
@@ -22,20 +21,8 @@ import {
 import { DEFAULT_ALIQUOTA_CBS_INPUT } from '../utils/constants'
 import { buildLucroPresumidoRequest } from '../utils/payloads'
 import { calculoService } from '../services/calculoService'
-import './Simulador.css'
-import { CalculoFooter } from '../components/Footer'
 
-type Props = {
-  canOpenAdmin?: boolean
-  onOpenAdmin?: () => void
-  onLogout: () => Promise<void>
-}
-
-export function LucroPresumidoPage({
-  canOpenAdmin = false,
-  onOpenAdmin,
-  onLogout,
-}: Props) {
+export function LucroPresumidoPage() {
   const [faturamento, setFaturamento] = useState('')
   const [despesas, setDespesas] = useState('')
   const [reducao, setReducao] = useState('0')
@@ -214,18 +201,6 @@ export function LucroPresumidoPage({
     setTaxSettingsDespesasVariaveis((prev) => prev.filter((d) => d.id !== id))
   }
 
-  const handleSectionChange = (
-    section: 'inicio' | 'simplesNacional' | 'lucroPresumido' | 'lucroReal',
-  ) => {
-    if (section === 'inicio') {
-      window.location.hash = '#/app'
-    } else if (section === 'simplesNacional') {
-      window.location.hash = '#/simples-nacional' // 👈
-    } else if (section === 'lucroReal') {
-      window.location.hash = '#/lucro-real'
-    }
-  }
-
   const handleCalcular = async () => {
     setError(null)
 
@@ -329,78 +304,68 @@ export function LucroPresumidoPage({
   }
 
   return (
-    <main className="page">
-      <CalculoHeader
-        canOpenAdmin={canOpenAdmin}
-        onOpenAdmin={onOpenAdmin}
-        onLogout={onLogout}
-        currentSection="lucroPresumido"
-        onSectionChange={handleSectionChange}
-      />
-      <div className="page-body">
-        <div className="container stack-8">
-          <LucroPresumidoForm
-            form={form}
-            onChange={handleChange}
-            taxSettingsOpen={taxSettingsOpen}
-            setTaxSettingsOpen={setTaxSettingsOpen}
-            faturamentoAvancadoOpen={faturamentoAvancadoOpen}
-            setFaturamentoAvancadoOpen={setFaturamentoAvancadoOpen}
-            compositeExpensesOpen={compositeExpensesOpen}
-            setCompositeExpensesOpen={setCompositeExpensesOpen}
-            creditosFixos={creditosFixos}
-            handleCreditoFixoChange={handleCreditoFixoChange}
-            addCreditoFixo={addCreditoFixo}
-            removeCreditoFixo={removeCreditoFixo}
-            despesasVariaveis={despesasVariaveis}
-            handleDespesaVariavelChange={handleDespesaVariavelChange}
-            addDespesaVariavel={addDespesaVariavel}
-            removeDespesaVariavel={removeDespesaVariavel}
-            taxSettingsDespesasVariaveis={taxSettingsDespesasVariaveis}
-            handleTaxSettingsDespesaVariavelChange={
-              handleTaxSettingsDespesaVariavelChange
-            }
-            addTaxSettingsDespesaVariavel={addTaxSettingsDespesaVariavel}
-            removeTaxSettingsDespesaVariavel={removeTaxSettingsDespesaVariavel}
-            irpjOpen={irpjOpen}
-            setIrpjOpen={setIrpjOpen}
-            irpjItems={irpjItems}
-            handleIRPJChange={handleIRPJChange}
-            addIRPJItem={addIRPJItem}
-            removeIRPJItem={removeIRPJItem}
-            csllOpen={csllOpen}
-            setCsllOpen={setCsllOpen}
-            csllItems={csllItems}
-            handleCSLLChange={handleCSLLChange}
-            addCSLLItem={addCSLLItem}
-            removeCSLLItem={removeCSLLItem}
-            error={error}
-            loading={loading}
-            onCalculate={() => void handleCalcular()}
-          />
+    <div className="page-body">
+      <div className="container stack-8">
+        <LucroPresumidoForm
+          form={form}
+          onChange={handleChange}
+          taxSettingsOpen={taxSettingsOpen}
+          setTaxSettingsOpen={setTaxSettingsOpen}
+          faturamentoAvancadoOpen={faturamentoAvancadoOpen}
+          setFaturamentoAvancadoOpen={setFaturamentoAvancadoOpen}
+          compositeExpensesOpen={compositeExpensesOpen}
+          setCompositeExpensesOpen={setCompositeExpensesOpen}
+          creditosFixos={creditosFixos}
+          handleCreditoFixoChange={handleCreditoFixoChange}
+          addCreditoFixo={addCreditoFixo}
+          removeCreditoFixo={removeCreditoFixo}
+          despesasVariaveis={despesasVariaveis}
+          handleDespesaVariavelChange={handleDespesaVariavelChange}
+          addDespesaVariavel={addDespesaVariavel}
+          removeDespesaVariavel={removeDespesaVariavel}
+          taxSettingsDespesasVariaveis={taxSettingsDespesasVariaveis}
+          handleTaxSettingsDespesaVariavelChange={
+            handleTaxSettingsDespesaVariavelChange
+          }
+          addTaxSettingsDespesaVariavel={addTaxSettingsDespesaVariavel}
+          removeTaxSettingsDespesaVariavel={removeTaxSettingsDespesaVariavel}
+          irpjOpen={irpjOpen}
+          setIrpjOpen={setIrpjOpen}
+          irpjItems={irpjItems}
+          handleIRPJChange={handleIRPJChange}
+          addIRPJItem={addIRPJItem}
+          removeIRPJItem={removeIRPJItem}
+          csllOpen={csllOpen}
+          setCsllOpen={setCsllOpen}
+          csllItems={csllItems}
+          handleCSLLChange={handleCSLLChange}
+          addCSLLItem={addCSLLItem}
+          removeCSLLItem={removeCSLLItem}
+          error={error}
+          loading={loading}
+          onCalculate={() => void handleCalcular()}
+        />
 
-          {resultado?.calculos && (
-            <>
-              <div ref={resultsRef} id="secao-resultados" className="stack-8">
-                <ResultadoLucroPresumido calc={resultado.calculos} />
-                <AvisosCalculo avisos={resultado.avisos ?? []} />
-              </div>
-              <ResultsPdfButton
-                targetRef={resultsRef}
-                fileName="resultados-lucro-presumido.pdf"
-              />
-              <ReportForm
-                reportForm={reportForm}
-                onChange={handleReportChange}
-                onSubmit={() => void handleReportSubmit()}
-                loading={reportLoading}
-                message={reportMessage}
-              />
-            </>
-          )}
-        </div>
+        {resultado?.calculos && (
+          <>
+            <div ref={resultsRef} id="secao-resultados" className="stack-8">
+              <ResultadoLucroPresumido calc={resultado.calculos} />
+              <AvisosCalculo avisos={resultado.avisos ?? []} />
+            </div>
+            <ResultsPdfButton
+              targetRef={resultsRef}
+              fileName="resultados-lucro-presumido.pdf"
+            />
+            <ReportForm
+              reportForm={reportForm}
+              onChange={handleReportChange}
+              onSubmit={() => void handleReportSubmit()}
+              loading={reportLoading}
+              message={reportMessage}
+            />
+          </>
+        )}
       </div>
-      <CalculoFooter />
-    </main>
+    </div>
   )
 }

@@ -1,5 +1,4 @@
 import { useRef, useState, type ChangeEvent } from 'react'
-import { CalculoHeader } from '../components/Header'
 import { LucroRealForm } from '../components/Forms/LucroRealForm'
 import { ResultadoLucroReal } from '../components/ResultGrid/ResultadoLucroReal'
 import { AvisosCalculo } from '../components/AvisosCalculo'
@@ -17,20 +16,8 @@ import {
 import { DEFAULT_ALIQUOTA_CBS_INPUT } from '../utils/constants'
 import { calculoService } from '../services/calculoService'
 import { buildLucroRealRequest } from '../utils/payloads'
-import './Simulador.css'
-import { CalculoFooter } from '../components/Footer'
 
-type Props = {
-  canOpenAdmin?: boolean
-  onOpenAdmin?: () => void
-  onLogout: () => Promise<void>
-}
-
-export function LucroRealPage({
-  canOpenAdmin = false,
-  onOpenAdmin,
-  onLogout,
-}: Props) {
+export function LucroRealPage() {
   const [faturamento, setFaturamento] = useState('')
   const [despesas, setDespesas] = useState('')
   const [compras, setCompras] = useState('')
@@ -203,18 +190,6 @@ export function LucroRealPage({
     setTaxSettingsDespesasVariaveis((prev) => prev.filter((d) => d.id !== id))
   }
 
-  const handleSectionChange = (
-    section: 'inicio' | 'simplesNacional' | 'lucroPresumido' | 'lucroReal',
-  ) => {
-    if (section === 'inicio') {
-      window.location.hash = '#/app'
-    } else if (section === 'simplesNacional') {
-      window.location.hash = '#/simples-nacional'
-    } else if (section === 'lucroPresumido') {
-      window.location.hash = '#/lucro-presumido'
-    }
-  }
-
   const handleCalcular = async () => {
     setError(null)
 
@@ -253,67 +228,57 @@ export function LucroRealPage({
   }
 
   return (
-    <main className="page has-footer">
-      <CalculoHeader
-        canOpenAdmin={canOpenAdmin}
-        onOpenAdmin={onOpenAdmin}
-        onLogout={onLogout}
-        currentSection="lucroReal"
-        onSectionChange={handleSectionChange}
-      />
-      <div className="page-body">
-        <div className="container stack-8">
-          <LucroRealForm
-            form={form}
-            onChange={handleChange}
-            compositeExpensesOpen={compositeExpensesOpen}
-            setCompositeExpensesOpen={setCompositeExpensesOpen}
-            compositePurchasesOpen={compositePurchasesOpen}
-            setCompositePurchasesOpen={setCompositePurchasesOpen}
-            faturamentoAvancadoOpen={faturamentoAvancadoOpen}
-            setFaturamentoAvancadoOpen={setFaturamentoAvancadoOpen}
-            error={error}
-            loading={loading}
-            onCalculate={() => void handleCalcular()}
-            creditosFixos={creditosFixos}
-            handleCreditoFixoChange={handleCreditoFixoChange}
-            addCreditoFixo={addCreditoFixo}
-            removeCreditoFixo={removeCreditoFixo}
-            despesasVariaveis={despesasVariaveis}
-            handleDespesaVariavelChange={handleDespesaVariavelChange}
-            addDespesaVariavel={addDespesaVariavel}
-            removeDespesaVariavel={removeDespesaVariavel}
-            comprasCreditosFixos={comprasCreditosFixos}
-            handleCompraCreditoFixoChange={handleCompraCreditoFixoChange}
-            addCompraCreditoFixo={addCompraCreditoFixo}
-            removeCompraCreditoFixo={removeCompraCreditoFixo}
-            comprasVariaveis={comprasVariaveis}
-            handleCompraVariavelChange={handleCompraVariavelChange}
-            addCompraVariavel={addCompraVariavel}
-            removeCompraVariavel={removeCompraVariavel}
-            taxSettingsDespesasVariaveis={taxSettingsDespesasVariaveis}
-            handleTaxSettingsDespesaVariavelChange={
-              handleTaxSettingsDespesaVariavelChange
-            }
-            addTaxSettingsDespesaVariavel={addTaxSettingsDespesaVariavel}
-            removeTaxSettingsDespesaVariavel={removeTaxSettingsDespesaVariavel}
-          />
+    <div className="page-body">
+      <div className="container stack-8">
+        <LucroRealForm
+          form={form}
+          onChange={handleChange}
+          compositeExpensesOpen={compositeExpensesOpen}
+          setCompositeExpensesOpen={setCompositeExpensesOpen}
+          compositePurchasesOpen={compositePurchasesOpen}
+          setCompositePurchasesOpen={setCompositePurchasesOpen}
+          faturamentoAvancadoOpen={faturamentoAvancadoOpen}
+          setFaturamentoAvancadoOpen={setFaturamentoAvancadoOpen}
+          error={error}
+          loading={loading}
+          onCalculate={() => void handleCalcular()}
+          creditosFixos={creditosFixos}
+          handleCreditoFixoChange={handleCreditoFixoChange}
+          addCreditoFixo={addCreditoFixo}
+          removeCreditoFixo={removeCreditoFixo}
+          despesasVariaveis={despesasVariaveis}
+          handleDespesaVariavelChange={handleDespesaVariavelChange}
+          addDespesaVariavel={addDespesaVariavel}
+          removeDespesaVariavel={removeDespesaVariavel}
+          comprasCreditosFixos={comprasCreditosFixos}
+          handleCompraCreditoFixoChange={handleCompraCreditoFixoChange}
+          addCompraCreditoFixo={addCompraCreditoFixo}
+          removeCompraCreditoFixo={removeCompraCreditoFixo}
+          comprasVariaveis={comprasVariaveis}
+          handleCompraVariavelChange={handleCompraVariavelChange}
+          addCompraVariavel={addCompraVariavel}
+          removeCompraVariavel={removeCompraVariavel}
+          taxSettingsDespesasVariaveis={taxSettingsDespesasVariaveis}
+          handleTaxSettingsDespesaVariavelChange={
+            handleTaxSettingsDespesaVariavelChange
+          }
+          addTaxSettingsDespesaVariavel={addTaxSettingsDespesaVariavel}
+          removeTaxSettingsDespesaVariavel={removeTaxSettingsDespesaVariavel}
+        />
 
-          {resultado && (
-            <>
-              <div ref={resultsRef} id="secao-resultados" className="stack-8">
-                <ResultadoLucroReal calc={resultado.calculos} />
-                <AvisosCalculo avisos={resultado.avisos ?? []} />
-              </div>
-              <ResultsPdfButton
-                targetRef={resultsRef}
-                fileName="resultados-lucro-real.pdf"
-              />
-            </>
-          )}
-        </div>
+        {resultado && (
+          <>
+            <div ref={resultsRef} id="secao-resultados" className="stack-8">
+              <ResultadoLucroReal calc={resultado.calculos} />
+              <AvisosCalculo avisos={resultado.avisos ?? []} />
+            </div>
+            <ResultsPdfButton
+              targetRef={resultsRef}
+              fileName="resultados-lucro-real.pdf"
+            />
+          </>
+        )}
       </div>
-      <CalculoFooter />
-    </main>
+    </div>
   )
 }
