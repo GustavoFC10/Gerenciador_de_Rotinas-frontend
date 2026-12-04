@@ -25,6 +25,7 @@ export interface ApiResponse<T> {
 
 export interface ApiRequestOptions {
   method?: HttpMethod
+  responseType?: 'blob'
   query?: QueryParameters | URLSearchParams
   json?: unknown
   body?: BodyInit | null
@@ -210,7 +211,10 @@ export class HttpClient {
 
     let data: T
     try {
-      data = await readResponseBody<T>(response)
+      data =
+        options.responseType === 'blob'
+          ? ((await response.blob()) as T)
+          : await readResponseBody<T>(response)
     } catch (error) {
       if (error instanceof SyntaxError)
         throw new ApiResponseError(responseRequestId, { cause: error })
@@ -239,6 +243,22 @@ export class HttpClient {
     options: Omit<ApiRequestOptions, 'method' | 'json' | 'body'> = {},
   ): Promise<ApiResponse<T>> {
     return this.request<T>(pathOrUrl, { ...options, method: 'POST', json })
+  }
+
+  postBlob(
+    pathOrUrl: string,
+    json?: unknown,
+    options: Omit<
+      ApiRequestOptions,
+      'method' | 'json' | 'body' | 'responseType'
+    > = {},
+  ): Promise<ApiResponse<Blob>> {
+    return this.request<Blob>(pathOrUrl, {
+      ...options,
+      method: 'POST',
+      json,
+      responseType: 'blob',
+    })
   }
 
   put<T>(

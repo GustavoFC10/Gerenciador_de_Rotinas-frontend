@@ -44,6 +44,7 @@ import type {
 } from '../../types/processes'
 import { getErrorPresentation } from '../../utils/apiErrors'
 import {
+  formatProcessName,
   PROCESS_SECTORS,
   processMonth,
   processVersionFromEtag,
@@ -750,6 +751,10 @@ export default function ProcessesPage() {
             executionQuery.error ??
             metricsQuery.error)))
       : null)
+  const detailName =
+    catalog && !mainError && !detailError && detailQuery.data
+      ? formatProcessName(catalog, detailQuery.data)
+      : undefined
 
   return (
     <div className="processes-module">
@@ -1001,9 +1006,9 @@ export default function ProcessesPage() {
           <nav className="process-breadcrumb" aria-label="Localização">
             <Link to={ROUTES.PROCESSES}>Processos</Link>
             <span aria-hidden="true">/</span>
-            <span aria-current="page">
+            <span aria-current="page" title={detailName}>
               {processId
-                ? (detailQuery.data?.codigo ?? 'Ficha do processo')
+                ? (detailName ?? 'Ficha do processo')
                 : page === 'avisos'
                   ? 'Avisos por e-mail'
                   : page === 'movimentacoes'
@@ -1125,7 +1130,7 @@ export default function ProcessesPage() {
               <ProcessAlerts
                 key={`${scopeContext}:${catalogAccess}`}
                 scope={scope}
-                permissions={catalog.permissions}
+                catalog={catalog}
                 timeZone={timeZone}
                 onOpen={openProcess}
                 onUnavailable={denyAlertAccess}

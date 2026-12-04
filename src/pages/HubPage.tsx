@@ -9,7 +9,7 @@ import ModuleWorkspaceLayout from '../layouts/ModuleWorkspaceLayout'
 import type { AppModule } from '../types/modules'
 
 const destinations: {
-  module: AppModule | 'team' | 'companies' | 'profile'
+  module: AppModule | 'team' | 'companies' | 'profile' | 'calculadora'
   title: string
   description: string
   to: string
@@ -48,6 +48,13 @@ const destinations: {
     description:
       'Calcule honorários, prepare propostas e acompanhe os contratos e reajustes da carteira.',
     to: ROUTES.HONORARIOS,
+  },
+  {
+    module: 'calculadora',
+    title: 'Calculadora tributária',
+    description:
+      'Simule os regimes tributários e gere relatórios para sua empresa.',
+    to: ROUTES.CALCULADORA,
   },
   {
     module: 'profile',
@@ -98,16 +105,6 @@ export default function HubPage() {
             Tentar novamente
           </Button>
         </div>
-      ) : modules.length === 0 && !canManageTeam && !canManageCompanies ? (
-        <div className="mt-8 rounded-[var(--radius-panel)] border border-[var(--color-panel-border)] bg-[var(--color-panel-bg)] p-6">
-          <h2 className="font-bold text-[var(--color-text-strong)]">
-            Nenhum módulo de trabalho disponível
-          </h2>
-          <p className="mt-2 text-sm leading-6 text-[var(--color-text-muted)]">
-            Solicite ao administrador do escritório a liberação dos seus
-            acessos.
-          </p>
-        </div>
       ) : null}
       <section
         aria-label="Módulos disponíveis"
@@ -117,16 +114,18 @@ export default function HubPage() {
           .filter((item) =>
             item.module === 'profile'
               ? true
-              : item.module === 'team'
-                ? canManageTeam
-                : item.module === 'companies'
-                  ? canManageCompanies
-                  : modules.some(
-                      (module) =>
-                        module.module === item.module &&
-                        (item.module !== 'honorarios' ||
-                          module.actions.includes('read')),
-                    ),
+              : item.module === 'calculadora'
+                ? true
+                : item.module === 'team'
+                  ? canManageTeam
+                  : item.module === 'companies'
+                    ? canManageCompanies
+                    : modules.some(
+                        (module) =>
+                          module.module === item.module &&
+                          (item.module !== 'honorarios' ||
+                            module.actions.includes('read')),
+                      ),
           )
           .map((item) => {
             const access = modules.find(
@@ -172,7 +171,7 @@ export default function HubPage() {
 function ModuleIcon({
   module,
 }: {
-  module: AppModule | 'team' | 'companies' | 'profile'
+  module: AppModule | 'team' | 'companies' | 'profile' | 'calculadora'
 }) {
   return (
     <svg
@@ -198,6 +197,11 @@ function ModuleIcon({
       ) : module === 'companies' ? (
         <>
           <path d="M3 21h18M5 21V7l7-4 7 4v14M9 10h.01M15 10h.01M9 14h.01M15 14h.01M10 21v-4h4v4" />
+        </>
+      ) : module === 'calculadora' ? (
+        <>
+          <rect x="4" y="3" width="16" height="18" rx="2" />
+          <path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2M8 18h2M14 18h2" />
         </>
       ) : module === 'honorarios' ? (
         <>

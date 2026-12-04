@@ -26,6 +26,7 @@ import type {
 } from '../../types/processes'
 import {
   formatProcessDate,
+  formatProcessName,
   monthLabel,
   PROCESS_SECTORS,
   processStatus,
@@ -34,7 +35,6 @@ import InlineConfirmation from '../ui/InlineConfirmation'
 import ProcessDeadlineCard from './ProcessDeadlineCard'
 import ProcessFields from './ProcessFields'
 import ProcessIcon from './ProcessIcon'
-import ProcessTypeBadge from './ProcessTypeBadge'
 import '../../styles/process-detail-sections.css'
 import {
   DIRECT_LOSS_TYPES,
@@ -689,6 +689,7 @@ export default function ProcessDetails({
   const [unavailable, setUnavailable] = useState(false)
   const [openedAt] = useState(() => Date.now())
   const type = catalog.types.find((type) => type.id === process.tipo)
+  const name = formatProcessName(catalog, process)
   const taskNames = Object.fromEntries(
     [...(type?.etapas ?? []), ...process.etapas].flatMap((stage) =>
       stage.tasks.map((task) => [task.id, task.txt]),
@@ -757,7 +758,6 @@ export default function ProcessDetails({
     : 0
   const data = processData(process, type, date)
   const registration: ProcessDataItem[] = [
-    { label: 'Código interno', value: process.codigo },
     {
       label: 'Responsável',
       value: process.responsibleSectors
@@ -1137,10 +1137,9 @@ export default function ProcessDetails({
         <div className="process-overview-heading">
           <div className="info">
             <div className="kicker">
-              <ProcessTypeBadge catalog={catalog} tipo={process.tipo} />
               <span className={`badge ${status.tone}`}>{status.label}</span>
             </div>
-            <h1>{process.empresa}</h1>
+            <h1>{name}</h1>
           </div>
           <div className="prog">
             <span className="lab">Progresso</span>
@@ -1378,7 +1377,7 @@ export default function ProcessDetails({
               {confirmation === 'delete' ? (
                 <InlineConfirmation
                   key="delete"
-                  title={`Excluir o processo de ${process.empresa}?`}
+                  title={`Excluir “${name}”?`}
                   description="Ele deixará de aparecer nas listagens. O histórico será preservado."
                   intent="destructive"
                   cancelLabel="Manter processo"
@@ -1394,7 +1393,7 @@ export default function ProcessDetails({
               ) : confirmation === 'cancel' ? (
                 <InlineConfirmation
                   key="cancel"
-                  title="Cancelar este processo?"
+                  title={`Cancelar “${name}”?`}
                   description="Você poderá reabri-lo depois."
                   intent="warning"
                   cancelLabel="Manter processo"

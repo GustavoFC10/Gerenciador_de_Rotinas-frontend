@@ -1065,13 +1065,16 @@ describe('ProcessesPage integration', () => {
     client.setQueryData(followUpsKey, { count: 1, results: [] })
     client.setQueryData(alertKey, { version: 1 })
     await act(async () => button('Editar').click())
+    expect(document.querySelector('[role="dialog"] h2')?.textContent).toBe(
+      'Abertura de empresa para Empresa Exemplo',
+    )
     await changeFormValue(
       'Empresa atualizada',
       '[role="dialog"] input[id$="-empresa"]',
     )
     await submitForm()
-    expect(host.querySelector('main h1')?.textContent).toContain(
-      'Empresa atualizada',
+    expect(host.querySelector('main h1')?.textContent).toBe(
+      'Abertura de empresa para Empresa atualizada',
     )
     expect(host.textContent).toContain('Observação de abertura')
     expect(client.getQueryState(followUpsKey)?.isInvalidated).toBe(true)
@@ -1269,7 +1272,8 @@ describe('ProcessesPage integration', () => {
       '/processos/lista?situacao=todos&tipo=abertura&responsibleSector=fin&pageSize=1&page=2'
     await render(requested)
     expect(host.querySelectorAll('.lrow')).toHaveLength(1)
-    expect(host.querySelector('.lrow')!.textContent).toContain('Empresa 1')
+    const name = 'Abertura de empresa para Empresa 1'
+    expect(host.querySelector('.lrow .nm b')?.textContent).toBe(name)
     expect(processService.list).toHaveBeenCalledTimes(1)
     expect(processService.list).toHaveBeenLastCalledWith(
       expect.objectContaining({
@@ -1284,6 +1288,10 @@ describe('ProcessesPage integration', () => {
       host.querySelector<HTMLButtonElement>('.lrow')!.click(),
     )
     await waitFor(() => !!host.querySelector('#procPage'))
+    expect(
+      host.querySelector('.process-breadcrumb [aria-current="page"]')
+        ?.textContent,
+    ).toBe(name)
     expect(processService.get).toHaveBeenCalledWith(
       'page-process-1',
       expect.any(AbortSignal),

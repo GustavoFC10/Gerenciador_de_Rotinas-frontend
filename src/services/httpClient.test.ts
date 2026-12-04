@@ -3,6 +3,38 @@ import { describe, expect, it, vi } from 'vitest'
 import { ApiError, ApiResponseError, HttpClient } from './httpClient'
 
 describe('HttpClient error responses', () => {
+  it('envia CSRF e preserva o corpo e os cabeçalhos de uma resposta binária', async () => {
+    const fetchImplementation = vi.fn<typeof fetch>().mockResolvedValue(
+      new Response('pdf-content', {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/pdf',
+          'Content-Disposition': 'attachment; filename="relatorio.pdf"',
+          'X-Request-ID': 'report-request',
+        },
+      }),
+    )
+    const client = new HttpClient({
+      baseUrl: 'https://api.example.com',
+      fetchImplementation,
+      requestIdFactory: () => 'browser-report-request',
+    })
+    client.setCsrfToken('csrf-token')
+
+    const response = await client.postBlob('/api/v1/reports/', {
+      nome_empresa: 'Empresa',
+    })
+
+    expect(await response.data.text()).toBe('pdf-content')
+    expect(response.requestId).toBe('report-request')
+    expect(response.headers.get('Content-Disposition')).toBe(
+      'attachment; filename="relatorio.pdf"',
+    )
+    const init = fetchImplementation.mock.calls[0]?.[1]
+    expect(init?.credentials).toBe('include')
+    expect(new Headers(init?.headers).get('X-CSRFToken')).toBe('csrf-token')
+  })
+
   it('mantém o request ID quando HTTP 200 contém JSON inválido, sem expor o corpo', async () => {
     const fetchImplementation = vi.fn<typeof fetch>().mockResolvedValue(
       new Response('{"secret":"privado",', {

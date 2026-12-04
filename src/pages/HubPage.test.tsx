@@ -121,11 +121,20 @@ describe('HubPage module access', () => {
   it('keeps Equipe unavailable to an admin even with no modules', () => {
     const markup = renderHub([], 'admin')
     expect(markup).not.toContain('href="/cadastro-empresas"')
-    expect(markup).toContain('Nenhum módulo de trabalho disponível')
+    expect(markup).toContain('href="/calculadora"')
     expect(markup).not.toContain('href="/configuracoes/modulos"')
     expect(markup).not.toContain('href="/equipe"')
     expect(markup).not.toContain('href="/processos"')
   })
+
+  it.each(['owner', 'admin', 'member'] as const)(
+    'offers the global calculator to a %s without module grants',
+    (role) => {
+      const markup = renderHub([], role)
+      expect(markup).toContain('href="/calculadora"')
+      expect(markup).toContain('Acessar calculadora tributária')
+    },
+  )
 
   it('does not expose the company registry module to a regular member', () => {
     const markup = renderHub([], 'member')
