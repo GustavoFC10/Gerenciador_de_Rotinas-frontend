@@ -1,40 +1,40 @@
-import { useMemo } from "react";
-import type { SimplesNacionalResponse, Tributo } from "../../types/calculo";
-import { formatMoney, percent } from "../../utils/formatters";
-import { TributoCards } from "./TributoCards";
+import { useMemo } from 'react'
+import type { SimplesNacionalResponse, Tributo } from '../../types/calculo'
+import { formatMoney, percent } from '../../utils/formatters'
+import { TributoCards } from './TributoCards'
 
 type Props = {
-  calc: SimplesNacionalResponse["calculos"];
-};
+  calc: SimplesNacionalResponse['calculos']
+}
 
 export function ResultadoSimplesNacional({ calc }: Props) {
   const tributosGroups = useMemo(() => {
-    const tributos = calc?.tributos ?? [];
-    const groups: Array<Array<Tributo>> = [];
-    let current: Array<Tributo> = [];
+    const tributos = calc?.tributos ?? []
+    const groups: Array<Array<Tributo>> = []
+    let current: Array<Tributo> = []
 
     for (const tributo of tributos) {
-      if (["INSS", "CPP"].includes(tributo.nome)) {
+      if (['INSS', 'CPP'].includes(tributo.nome)) {
         if (current.length > 0) {
-          groups.push(current);
-          current = [];
+          groups.push(current)
+          current = []
         }
-        groups.push([tributo]);
+        groups.push([tributo])
       } else {
-        current.push(tributo);
+        current.push(tributo)
         if (current.length === 4) {
-          groups.push(current);
-          current = [];
+          groups.push(current)
+          current = []
         }
       }
     }
 
     if (current.length > 0) {
-      groups.push(current);
+      groups.push(current)
     }
 
-    return groups;
-  }, [calc?.tributos]);
+    return groups
+  }, [calc?.tributos])
 
   return (
     <div className="surface-results">
@@ -50,8 +50,12 @@ export function ResultadoSimplesNacional({ calc }: Props) {
               </div>
             </div>
             <div className="highlight-metric">
-              <p className="highlight-percent">{percent(calc.valores_finais.total_sem_pis_cofins.percentual)}</p>
-              <p className="highlight-value">{formatMoney(calc.valores_finais.total_sem_pis_cofins.valor)}</p>
+              <p className="highlight-percent">
+                {percent(calc.valores_finais.total_sem_pis_cofins.percentual)}
+              </p>
+              <p className="highlight-value">
+                {formatMoney(calc.valores_finais.total_sem_pis_cofins.valor)}
+              </p>
             </div>
           </div>
 
@@ -63,8 +67,12 @@ export function ResultadoSimplesNacional({ calc }: Props) {
               </div>
             </div>
             <div className="highlight-metric">
-              <p className="highlight-percent">{percent(calc.valores_finais.total_com_pis_cofins.percentual)}</p>
-              <p className="highlight-value">{formatMoney(calc.valores_finais.total_com_pis_cofins.valor)}</p>
+              <p className="highlight-percent">
+                {percent(calc.valores_finais.total_com_pis_cofins.percentual)}
+              </p>
+              <p className="highlight-value">
+                {formatMoney(calc.valores_finais.total_com_pis_cofins.valor)}
+              </p>
             </div>
           </div>
         </div>
@@ -76,22 +84,30 @@ export function ResultadoSimplesNacional({ calc }: Props) {
         <div className="grid grid-5">
           <div className="card">
             <div className="card-title">Base de Cálculo do CBS</div>
-            <div className="card-value">{formatMoney(calc.apuracao_cbs.base_de_calculo)}</div>
+            <div className="card-value">
+              {formatMoney(calc.apuracao_cbs.base_de_calculo)}
+            </div>
           </div>
 
           <div className="card">
             <div className="card-title">Alíquota do CBS</div>
-            <div className="card-value">{percent(calc.apuracao_cbs.aliquota)}</div>
+            <div className="card-value">
+              {percent(calc.apuracao_cbs.aliquota)}
+            </div>
           </div>
 
           <div className="card">
             <div className="card-title">Valor do CBS (Débito)</div>
-            <div className="card-value">{formatMoney(calc.apuracao_cbs.valor_debito)}</div>
+            <div className="card-value">
+              {formatMoney(calc.apuracao_cbs.valor_debito)}
+            </div>
           </div>
 
           <div className="card">
             <div className="card-title">Valor do CBS (Crédito)</div>
-            <div className="card-value">{formatMoney(calc.apuracao_cbs.valor_credito)}</div>
+            <div className="card-value">
+              {formatMoney(calc.apuracao_cbs.valor_credito)}
+            </div>
           </div>
         </div>
 
@@ -102,7 +118,9 @@ export function ResultadoSimplesNacional({ calc }: Props) {
               <p className="highlight-title">Valor total do CBS</p>
             </div>
           </div>
-          <p className="highlight-value">{formatMoney(calc.apuracao_cbs.valor_final)}</p>
+          <p className="highlight-value">
+            {formatMoney(calc.apuracao_cbs.valor_final)}
+          </p>
         </div>
       </section>
 
@@ -119,5 +137,5 @@ export function ResultadoSimplesNacional({ calc }: Props) {
         </div>
       </section>
     </div>
-  );
+  )
 }

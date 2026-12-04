@@ -1,63 +1,67 @@
-import { NumericInput } from "../shared/NumericInput";
-import { useState, type ChangeEvent } from "react";
-import type { CalculoFormState, CreditoFixo, DespesaVariavel } from "../../types/calculo";
-import { ChevronDown, Settings } from "lucide-react";
-import { CompositeExpenses } from "../CompositeExpenses/CompositeExpenses";
-import { TaxSettings } from "../TaxSettings/TaxSettings";
+import { NumericInput } from '../shared/NumericInput'
+import { useState, type ChangeEvent } from 'react'
+import type {
+  CalculoFormState,
+  CreditoFixo,
+  DespesaVariavel,
+} from '../../types/calculo'
+import { ChevronDown, Settings } from 'lucide-react'
+import { CompositeExpenses } from '../CompositeExpenses/CompositeExpenses'
+import { TaxSettings } from '../TaxSettings/TaxSettings'
 
 type Props = {
-  form: CalculoFormState;
-  onChange: (event: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => void;
-  compositeExpensesOpen: boolean;
-  setCompositeExpensesOpen: (v: boolean) => void;
-  compositePurchasesOpen: boolean;
-  setCompositePurchasesOpen: (v: boolean) => void;
-  faturamentoAvancadoOpen: boolean;
-  setFaturamentoAvancadoOpen: (v: boolean) => void;
-  despesasVariaveis: DespesaVariavel[];
+  form: CalculoFormState
+  onChange: (event: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => void
+  compositeExpensesOpen: boolean
+  setCompositeExpensesOpen: (v: boolean) => void
+  compositePurchasesOpen: boolean
+  setCompositePurchasesOpen: (v: boolean) => void
+  faturamentoAvancadoOpen: boolean
+  setFaturamentoAvancadoOpen: (v: boolean) => void
+  despesasVariaveis: DespesaVariavel[]
   handleDespesaVariavelChange: (
     id: number,
-    field: keyof Omit<DespesaVariavel, "id">,
+    field: keyof Omit<DespesaVariavel, 'id'>,
     value: string,
-  ) => void;
-  addDespesaVariavel: () => void;
-  removeDespesaVariavel: (id: number) => void;
-  comprasCreditosFixos: CreditoFixo[];
+  ) => void
+  addDespesaVariavel: () => void
+  removeDespesaVariavel: (id: number) => void
+  comprasCreditosFixos: CreditoFixo[]
   handleCompraCreditoFixoChange: (
     id: number,
     value: string,
-    field?: keyof Omit<CreditoFixo, "id">,
-  ) => void;
-  addCompraCreditoFixo: () => void;
-  removeCompraCreditoFixo: (id: number) => void;
-  comprasVariaveis: DespesaVariavel[];
+    field?: keyof Omit<CreditoFixo, 'id'>,
+  ) => void
+  addCompraCreditoFixo: () => void
+  removeCompraCreditoFixo: (id: number) => void
+  comprasVariaveis: DespesaVariavel[]
   handleCompraVariavelChange: (
     id: number,
-    field: keyof Omit<DespesaVariavel, "id">,
+    field: keyof Omit<DespesaVariavel, 'id'>,
     value: string,
-  ) => void;
-  addCompraVariavel: () => void;
-  removeCompraVariavel: (id: number) => void;
-  taxSettingsDespesasVariaveis: DespesaVariavel[];
+  ) => void
+  addCompraVariavel: () => void
+  removeCompraVariavel: (id: number) => void
+  taxSettingsDespesasVariaveis: DespesaVariavel[]
   handleTaxSettingsDespesaVariavelChange: (
     id: number,
-    field: keyof Omit<DespesaVariavel, "id">,
+    field: keyof Omit<DespesaVariavel, 'id'>,
     value: string,
-  ) => void;
-  addTaxSettingsDespesaVariavel: () => void;
-  removeTaxSettingsDespesaVariavel: (id: number) => void;
-  creditosFixos: CreditoFixo[];
+  ) => void
+  addTaxSettingsDespesaVariavel: () => void
+  removeTaxSettingsDespesaVariavel: (id: number) => void
+  creditosFixos: CreditoFixo[]
   handleCreditoFixoChange: (
     id: number,
     value: string,
-    field?: keyof Omit<CreditoFixo, "id">,
-  ) => void;
-  addCreditoFixo: () => void;
-  removeCreditoFixo: (id: number) => void;
-  error: string | null;
-  onCalculate: () => void;
-  loading: boolean;
-};
+    field?: keyof Omit<CreditoFixo, 'id'>,
+  ) => void
+  addCreditoFixo: () => void
+  removeCreditoFixo: (id: number) => void
+  error: string | null
+  onCalculate: () => void
+  loading: boolean
+}
 
 export function LucroRealForm({
   form,
@@ -92,7 +96,7 @@ export function LucroRealForm({
   onCalculate,
   loading,
 }: Props) {
-  const [taxSettingsOpen, setTaxSettingsOpen] = useState(false);
+  const [taxSettingsOpen, setTaxSettingsOpen] = useState(false)
 
   return (
     <section className="sectionentradas">
@@ -117,7 +121,7 @@ export function LucroRealForm({
 
         <div className="form-field">
           <label htmlFor="compras">Compras com crédito de CBS</label>
-          <div style={{ position: "relative", display: "block" }}>
+          <div style={{ position: 'relative', display: 'block' }}>
             <NumericInput
               kind="currency"
               className="input"
@@ -126,28 +130,28 @@ export function LucroRealForm({
               inputMode="numeric"
               placeholder="R$ 0,00"
               id="compras"
-              value={compositePurchasesOpen ? "" : form.compras}
+              value={compositePurchasesOpen ? '' : form.compras}
               onChange={onChange}
               readOnly={compositePurchasesOpen}
-              style={{ paddingRight: 44, width: "100%" }}
+              style={{ paddingRight: 44, width: '100%' }}
             />
             <button
               type="button"
               onClick={() => setCompositePurchasesOpen(!compositePurchasesOpen)}
               aria-label="Abrir Compras Compostas"
               style={{
-                position: "absolute",
-                top: "50%",
+                position: 'absolute',
+                top: '50%',
                 right: 10,
-                transform: "translateY(-50%)",
-                border: "none",
-                background: "transparent",
+                transform: 'translateY(-50%)',
+                border: 'none',
+                background: 'transparent',
                 padding: 6,
-                cursor: "pointer",
-                display: "inline-flex",
-                alignItems: "center",
-                justifyContent: "center",
-                color: "var(--primary)",
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: 'var(--primary)',
               }}
             >
               <Settings size={18} />
@@ -157,7 +161,7 @@ export function LucroRealForm({
 
         <div className="form-field">
           <label htmlFor="despesas">Despesas com crédito de CBS</label>
-          <div style={{ position: "relative", display: "block" }}>
+          <div style={{ position: 'relative', display: 'block' }}>
             <NumericInput
               kind="currency"
               className="input"
@@ -166,28 +170,28 @@ export function LucroRealForm({
               inputMode="numeric"
               placeholder="R$ 0,00"
               id="despesas"
-              value={compositeExpensesOpen ? "" : form.despesas}
+              value={compositeExpensesOpen ? '' : form.despesas}
               onChange={onChange}
               readOnly={compositeExpensesOpen}
-              style={{ paddingRight: 44, width: "100%" }}
+              style={{ paddingRight: 44, width: '100%' }}
             />
             <button
               type="button"
               onClick={() => setCompositeExpensesOpen(!compositeExpensesOpen)}
               aria-label="Abrir Despesas Compostas"
               style={{
-                position: "absolute",
-                top: "50%",
+                position: 'absolute',
+                top: '50%',
                 right: 10,
-                transform: "translateY(-50%)",
-                border: "none",
-                background: "transparent",
+                transform: 'translateY(-50%)',
+                border: 'none',
+                background: 'transparent',
                 padding: 6,
-                cursor: "pointer",
-                display: "inline-flex",
-                alignItems: "center",
-                justifyContent: "center",
-                color: "var(--primary)",
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: 'var(--primary)',
               }}
             >
               <Settings size={18} />
@@ -199,8 +203,9 @@ export function LucroRealForm({
       {(compositePurchasesOpen || compositeExpensesOpen) && (
         <div
           style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))",
+            display: 'grid',
+            gridTemplateColumns:
+              'repeat(auto-fit, minmax(min(100%, 420px), 1fr))',
             gap: 24,
           }}
         >
@@ -250,33 +255,33 @@ export function LucroRealForm({
         onClick={() => setTaxSettingsOpen(!taxSettingsOpen)}
         style={{
           marginTop: 24,
-          width: "100%",
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          padding: "12px 16px",
-          border: "1px solid var(--border)",
+          width: '100%',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          padding: '12px 16px',
+          border: '1px solid var(--border)',
           borderRadius: 12,
-          background: "var(--background)",
-          color: "var(--primary)",
+          background: 'var(--background)',
+          color: 'var(--primary)',
           fontWeight: 600,
-          fontSize: "14px",
-          cursor: "pointer",
-          transition: "all 0.2s ease",
+          fontSize: '14px',
+          cursor: 'pointer',
+          transition: 'all 0.2s ease',
         }}
         onMouseEnter={(e) => {
-          e.currentTarget.style.backgroundColor = "#f0f4f8";
+          e.currentTarget.style.backgroundColor = '#f0f4f8'
         }}
         onMouseLeave={(e) => {
-          e.currentTarget.style.backgroundColor = "var(--background)";
+          e.currentTarget.style.backgroundColor = 'var(--background)'
         }}
       >
         <span>Configurações Tributárias</span>
         <ChevronDown
           size={18}
           style={{
-            transform: taxSettingsOpen ? "rotate(180deg)" : "rotate(0deg)",
-            transition: "transform 0.2s ease",
+            transform: taxSettingsOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+            transition: 'transform 0.2s ease',
           }}
         />
       </button>
@@ -295,7 +300,9 @@ export function LucroRealForm({
         />
       )}
 
-      {error ? <p style={{ marginTop: 12, color: "#b91c1c" }}>{error}</p> : null}
+      {error ? (
+        <p style={{ marginTop: 12, color: '#b91c1c' }}>{error}</p>
+      ) : null}
 
       <button
         className="btn"
@@ -304,8 +311,8 @@ export function LucroRealForm({
         disabled={loading}
         style={{ marginTop: 20 }}
       >
-        {loading ? "Calculando..." : "Calcular"}
+        {loading ? 'Calculando...' : 'Calcular'}
       </button>
     </section>
-  );
+  )
 }

@@ -1,10 +1,10 @@
-import { Fragment } from "react";
-import type { Tributo } from "../../types/calculo";
-import { formatMoney, percent } from "../../utils/formatters";
+import { Fragment } from 'react'
+import type { Tributo } from '../../types/calculo'
+import { formatMoney, percent } from '../../utils/formatters'
 
 type Props = {
-  groups: Tributo[][];
-};
+  groups: Tributo[][]
+}
 
 export function TributoCards({ groups }: Props) {
   return (
@@ -21,5 +21,5 @@ export function TributoCards({ groups }: Props) {
         </Fragment>
       ))}
     </div>
-  );
+  )
 }

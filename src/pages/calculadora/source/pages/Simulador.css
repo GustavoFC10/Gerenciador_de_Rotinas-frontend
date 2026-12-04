@@ -1,6 +1,6 @@
 :root {
   /* ===== TOKENS QUE FALTAVAM ===== */
-  --background: #F5F9FD;
+  --background: #f5f9fd;
   --card: #ffffff;
   --border: #e6e9f0;
 
@@ -82,7 +82,7 @@ body {
   top: 0;
   z-index: 20;
   backdrop-filter: blur(8px);
-  background: rgba(255,255,255,0.8);
+  background: rgba(255, 255, 255, 0.8);
   border-bottom: 1px solid var(--border);
   padding-top: var(--space-1);
   padding-bottom: var(--space-3);
@@ -132,7 +132,10 @@ body {
   color: var(--muted-foreground);
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .header-nav-button:hover {
@@ -194,9 +197,15 @@ body {
   gap: var(--space-4);
 }
 
-.grid-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-.grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-.grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.grid-3 {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.grid-2 {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+.grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
 
 .card-divider-left {
   border-left: 3px solid rgba(13, 71, 161, 0.35);
@@ -214,7 +223,9 @@ body {
   }
 }
 
-.section, .sectionaa, .sectionentradas {
+.section,
+.sectionaa,
+.sectionentradas {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius-2xl);
@@ -228,16 +239,16 @@ body {
 }
 
 .sectionentradas h2 {
-  margin-bottom:  var(--space-5);
+  margin-bottom: var(--space-5);
 }
 
 .sectionaa {
   background: var(--gradient-highlight);
-  margin-bottom: var(--space-1);   
-  display: flow-root;   
+  margin-bottom: var(--space-1);
+  display: flow-root;
 }
 
-.sectionaa h2{
+.sectionaa h2 {
   color: var(--primary-foreground);
   margin-bottom: var(--space-5);
 }
@@ -247,7 +258,7 @@ body {
   text-transform: uppercase;
   font-weight: 600;
   color: var(--primary);
-  letter-spacing: .08em;
+  letter-spacing: 0.08em;
 }
 
 .section-header-sub {
@@ -256,7 +267,9 @@ body {
   margin-top: var(--space-1);
 }
 
-.field { display: block; }
+.field {
+  display: block;
+}
 
 .field label {
   font-size: var(--text-xs);
@@ -295,7 +308,8 @@ body {
   border-color: var(--primary);
 }
 
-.card, .card-tributos {
+.card,
+.card-tributos {
   border-radius: var(--radius-xl);
   padding: var(--space-4);
   border: 1px solid var(--border);
@@ -341,7 +355,7 @@ body {
   font-size: var(--text-xs);
   font-weight: 600;
   cursor: pointer;
-  transition: .2s;
+  transition: 0.2s;
 }
 
 .reducao-btn.active {
@@ -372,7 +386,7 @@ body {
   color: var(--primary-foreground);
   font-weight: 600;
   cursor: pointer;
-  transition: .2s;
+  transition: 0.2s;
   width: 100%;
 }
 
@@ -404,7 +418,10 @@ body {
   font-size: var(--text-sm);
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .results-export-btn:hover:not(:disabled) {
@@ -422,7 +439,8 @@ body {
   font-size: var(--text-xs);
 }
 
-.grid-5, .grid-5aaaa  {
+.grid-5,
+.grid-5aaaa {
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: var(--space-4);
   margin-top: var(--space-5);
@@ -430,7 +448,7 @@ body {
 
 .grid-5aaaa {
   display: grid;
-  grid-template-columns: repeat(4, 1fr); 
+  grid-template-columns: repeat(4, 1fr);
   gap: var(--space-4);
   margin-top: var(--space-5);
 }
@@ -464,7 +482,7 @@ body {
 
 .highlight-caption {
   font-size: var(--text-xs);
-  opacity: .8;
+  opacity: 0.8;
 }
 
 .highlight-title {
@@ -527,9 +545,9 @@ body {
   border-radius: 28px;
   padding: var(--space-6);
 
-  display: flex;              /* NOVO */
-  flex-direction: column;    /* NOVO */
-  gap: 48px;                 /* ← ESPAÇAMENTO REAL ENTRE TRIBUTOS E CBS */
+  display: flex; /* NOVO */
+  flex-direction: column; /* NOVO */
+  gap: 48px; /* ← ESPAÇAMENTO REAL ENTRE TRIBUTOS E CBS */
 
   box-shadow: inset 0 0 0 1px #dbe7ff;
 }
@@ -765,7 +783,9 @@ body {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
 }
 
 .inicio-card:hover {
@@ -826,7 +846,7 @@ body {
 
 /* ── Footer ───────────────────────────────────────────── */
 .footer {
-  background: var(--gradient-brand); 
+  background: var(--gradient-brand);
   color: #fff;
   padding: 2.5rem 1.5rem 1rem;
   margin-top: auto;

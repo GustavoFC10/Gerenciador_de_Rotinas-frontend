@@ -1,37 +1,37 @@
-import { NumericInput } from "../shared/NumericInput";
-import type { ChangeEvent } from "react";
-import type { CreditoFixo, DespesaVariavel } from "../../types/calculo";
-import { ChevronDown } from "lucide-react";
+import { NumericInput } from '../shared/NumericInput'
+import type { ChangeEvent } from 'react'
+import type { CreditoFixo, DespesaVariavel } from '../../types/calculo'
+import { ChevronDown } from 'lucide-react'
 
 type Props = {
-  creditosFixos: CreditoFixo[];
-  despesasVariaveis: DespesaVariavel[];
+  creditosFixos: CreditoFixo[]
+  despesasVariaveis: DespesaVariavel[]
   handleCreditoFixoChange: (
     id: number,
     value: string,
-    field?: keyof Omit<CreditoFixo, "id">,
-  ) => void;
-  removeCreditoFixo: (id: number) => void;
-  addCreditoFixo: () => void;
+    field?: keyof Omit<CreditoFixo, 'id'>,
+  ) => void
+  removeCreditoFixo: (id: number) => void
+  addCreditoFixo: () => void
   handleDespesaVariavelChange: (
     id: number,
-    field: keyof Omit<DespesaVariavel, "id">,
+    field: keyof Omit<DespesaVariavel, 'id'>,
     value: string,
-  ) => void;
-  removeDespesaVariavel: (id: number) => void;
-  addDespesaVariavel: () => void;
-  fixedTitle?: string;
-  fixedDescription?: string;
-  fixedAddLabel?: string;
-  variableTitle?: string;
-  variableDescription?: string;
-  variableAddLabel?: string;
-  variableReductionLabel?: string;
-  reductionSelectIdPrefix?: string;
-  detailedFixedCredits?: boolean;
-  fixedValueLabel?: string;
-  fixedCreditLabel?: string;
-};
+  ) => void
+  removeDespesaVariavel: (id: number) => void
+  addDespesaVariavel: () => void
+  fixedTitle?: string
+  fixedDescription?: string
+  fixedAddLabel?: string
+  variableTitle?: string
+  variableDescription?: string
+  variableAddLabel?: string
+  variableReductionLabel?: string
+  reductionSelectIdPrefix?: string
+  detailedFixedCredits?: boolean
+  fixedValueLabel?: string
+  fixedCreditLabel?: string
+}
 
 export function CompositeExpenses({
   creditosFixos,
@@ -42,77 +42,106 @@ export function CompositeExpenses({
   handleDespesaVariavelChange,
   removeDespesaVariavel,
   addDespesaVariavel,
-  fixedTitle = "Créditos Fixos de Despesa",
-  fixedDescription = "",
-  fixedAddLabel = "+ Adicionar Crédito Fixo",
-  variableTitle = "Despesas Variáveis",
-  variableDescription = "",
-  variableAddLabel = "+ Adicionar Despesa Variável",
-  variableReductionLabel = "Redução do Fornecedor",
-  reductionSelectIdPrefix = "reducao-fornecedor",
+  fixedTitle = 'Créditos Fixos de Despesa',
+  fixedDescription = '',
+  fixedAddLabel = '+ Adicionar Crédito Fixo',
+  variableTitle = 'Despesas Variáveis',
+  variableDescription = '',
+  variableAddLabel = '+ Adicionar Despesa Variável',
+  variableReductionLabel = 'Redução do Fornecedor',
+  reductionSelectIdPrefix = 'reducao-fornecedor',
   detailedFixedCredits = false,
-  fixedValueLabel = "Valor",
-  fixedCreditLabel = "Credito",
+  fixedValueLabel = 'Valor',
+  fixedCreditLabel = 'Credito',
 }: Props) {
   return (
-    <div style={{ marginTop: 28, display: "flex", flexDirection: "column", gap: 24 }}>
-      <div style={{ paddingBottom: 20, borderBottom: "1px solid var(--border)" }}>
+    <div
+      style={{
+        marginTop: 28,
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 24,
+      }}
+    >
+      <div
+        style={{ paddingBottom: 20, borderBottom: '1px solid var(--border)' }}
+      >
         <h3
           style={{
-            margin: "0 0 16px 0",
-            fontSize: "14px",
+            margin: '0 0 16px 0',
+            fontSize: '14px',
             fontWeight: 700,
-            color: "#334155",
-            textTransform: "uppercase",
-            letterSpacing: "0.08em",
+            color: '#334155',
+            textTransform: 'uppercase',
+            letterSpacing: '0.08em',
           }}
         >
           {fixedTitle}
         </h3>
 
-        <p style={{ margin: "0 0 14px 0", fontSize: "12px", color: "#6b7280" }}>
+        <p style={{ margin: '0 0 14px 0', fontSize: '12px', color: '#6b7280' }}>
           {fixedDescription}
         </p>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           {creditosFixos.map((item) => (
             <div
               key={item.id}
               style={{
-                display: "grid",
-                gridTemplateColumns: detailedFixedCredits ? "1fr 1fr auto" : "1fr auto",
+                display: 'grid',
+                gridTemplateColumns: detailedFixedCredits
+                  ? '1fr 1fr auto'
+                  : '1fr auto',
                 gap: 8,
-                alignItems: detailedFixedCredits ? "end" : "center",
+                alignItems: detailedFixedCredits ? 'end' : 'center',
                 padding: 12,
-                border: "1px solid var(--border)",
+                border: '1px solid var(--border)',
                 borderRadius: 10,
-                backgroundColor: "var(--background)",
+                backgroundColor: 'var(--background)',
               }}
             >
-              <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                 {detailedFixedCredits && (
-                  <label style={{ fontSize: "11px", color: "#6b7280", fontWeight: 500 }}>
+                  <label
+                    style={{
+                      fontSize: '11px',
+                      color: '#6b7280',
+                      fontWeight: 500,
+                    }}
+                  >
                     {fixedValueLabel}
                   </label>
                 )}
                 <NumericInput
                   kind="currency"
-                  aria-label={detailedFixedCredits ? fixedValueLabel : "Valor do crédito fixo"}
+                  aria-label={
+                    detailedFixedCredits
+                      ? fixedValueLabel
+                      : 'Valor do crédito fixo'
+                  }
                   className="input"
                   type="text"
                   inputMode="numeric"
                   placeholder="R$ 0,00"
                   value={item.valor}
                   onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                    handleCreditoFixoChange(item.id, e.target.value, "valor")
+                    handleCreditoFixoChange(item.id, e.target.value, 'valor')
                   }
-                  style={{ fontSize: "14px", padding: "8px 10px" }}
+                  style={{ fontSize: '14px', padding: '8px 10px' }}
                 />
               </div>
 
               {detailedFixedCredits && (
-                <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-                  <label style={{ fontSize: "11px", color: "#6b7280", fontWeight: 500 }}>
+                <div
+                  style={{ display: 'flex', flexDirection: 'column', gap: 4 }}
+                >
+                  <label
+                    style={{
+                      fontSize: '11px',
+                      color: '#6b7280',
+                      fontWeight: 500,
+                    }}
+                  >
                     {fixedCreditLabel}
                   </label>
                   <NumericInput
@@ -122,11 +151,15 @@ export function CompositeExpenses({
                     type="text"
                     inputMode="numeric"
                     placeholder="R$ 0,00"
-                    value={item.credito ?? ""}
+                    value={item.credito ?? ''}
                     onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                      handleCreditoFixoChange(item.id, e.target.value, "credito")
+                      handleCreditoFixoChange(
+                        item.id,
+                        e.target.value,
+                        'credito',
+                      )
                     }
-                    style={{ fontSize: "14px", padding: "8px 10px" }}
+                    style={{ fontSize: '14px', padding: '8px 10px' }}
                   />
                 </div>
               )}
@@ -136,16 +169,17 @@ export function CompositeExpenses({
                 onClick={() => removeCreditoFixo(item.id)}
                 disabled={creditosFixos.length === 1}
                 style={{
-                  padding: "8px 12px",
-                  border: "1px solid #fca5a5",
+                  padding: '8px 12px',
+                  border: '1px solid #fca5a5',
                   borderRadius: 6,
-                  background: "#fee2e2",
-                  color: "#dc2626",
+                  background: '#fee2e2',
+                  color: '#dc2626',
                   fontWeight: 600,
-                  fontSize: "13px",
-                  cursor: creditosFixos.length === 1 ? "not-allowed" : "pointer",
+                  fontSize: '13px',
+                  cursor:
+                    creditosFixos.length === 1 ? 'not-allowed' : 'pointer',
                   opacity: creditosFixos.length === 1 ? 0.5 : 1,
-                  transition: "0.2s",
+                  transition: '0.2s',
                 }}
               >
                 Remover
@@ -157,15 +191,15 @@ export function CompositeExpenses({
             type="button"
             onClick={addCreditoFixo}
             style={{
-              padding: "10px 14px",
-              border: "1px solid var(--border)",
+              padding: '10px 14px',
+              border: '1px solid var(--border)',
               borderRadius: 10,
-              background: "var(--background)",
-              color: "var(--primary)",
+              background: 'var(--background)',
+              color: 'var(--primary)',
               fontWeight: 600,
-              fontSize: "13px",
-              cursor: "pointer",
-              transition: "0.2s",
+              fontSize: '13px',
+              cursor: 'pointer',
+              transition: '0.2s',
               marginTop: 4,
             }}
           >
@@ -177,35 +211,50 @@ export function CompositeExpenses({
       <div>
         <h3
           style={{
-            margin: "0 0 16px 0",
-            fontSize: "14px",
+            margin: '0 0 16px 0',
+            fontSize: '14px',
             fontWeight: 700,
-            color: "#334155",
-            textTransform: "uppercase",
-            letterSpacing: "0.08em",
+            color: '#334155',
+            textTransform: 'uppercase',
+            letterSpacing: '0.08em',
           }}
         >
           {variableTitle}
         </h3>
 
-        <p style={{ margin: "0 0 14px 0", fontSize: "12px", color: "#6b7280" }}>
+        <p style={{ margin: '0 0 14px 0', fontSize: '12px', color: '#6b7280' }}>
           {variableDescription}
         </p>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           {despesasVariaveis.map((item) => (
             <div
               key={item.id}
               style={{
                 padding: 14,
-                border: "1px solid var(--border)",
+                border: '1px solid var(--border)',
                 borderRadius: 10,
-                backgroundColor: "var(--background)",
+                backgroundColor: 'var(--background)',
               }}
             >
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr auto", gap: 8, alignItems: "end" }}>
-                <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-                  <label style={{ fontSize: "11px", color: "#6b7280", fontWeight: 500 }}>
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: '1fr 1fr auto',
+                  gap: 8,
+                  alignItems: 'end',
+                }}
+              >
+                <div
+                  style={{ display: 'flex', flexDirection: 'column', gap: 4 }}
+                >
+                  <label
+                    style={{
+                      fontSize: '11px',
+                      color: '#6b7280',
+                      fontWeight: 500,
+                    }}
+                  >
                     Valor
                   </label>
                   <NumericInput
@@ -217,33 +266,47 @@ export function CompositeExpenses({
                     placeholder="R$ 0,00"
                     value={item.valor}
                     onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                      handleDespesaVariavelChange(item.id, "valor", e.target.value)
+                      handleDespesaVariavelChange(
+                        item.id,
+                        'valor',
+                        e.target.value,
+                      )
                     }
-                    style={{ fontSize: "14px", padding: "8px 10px" }}
+                    style={{ fontSize: '14px', padding: '8px 10px' }}
                   />
                 </div>
 
-                <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+                <div
+                  style={{ display: 'flex', flexDirection: 'column', gap: 4 }}
+                >
                   <label
                     htmlFor={`${reductionSelectIdPrefix}-${item.id}`}
-                    style={{ fontSize: "11px", color: "#6b7280", fontWeight: 500 }}
+                    style={{
+                      fontSize: '11px',
+                      color: '#6b7280',
+                      fontWeight: 500,
+                    }}
                   >
                     {variableReductionLabel}
                   </label>
 
-                  <div style={{ position: "relative" }}>
+                  <div style={{ position: 'relative' }}>
                     <select
                       id={`${reductionSelectIdPrefix}-${item.id}`}
                       className="select"
                       value={item.reducaoFornecedor}
                       onChange={(e: ChangeEvent<HTMLSelectElement>) =>
-                        handleDespesaVariavelChange(item.id, "reducaoFornecedor", e.target.value)
+                        handleDespesaVariavelChange(
+                          item.id,
+                          'reducaoFornecedor',
+                          e.target.value,
+                        )
                       }
                       style={{
-                        fontSize: "13px",
-                        padding: "8px 32px 8px 10px",
-                        appearance: "none",
-                        width: "100%",
+                        fontSize: '13px',
+                        padding: '8px 32px 8px 10px',
+                        appearance: 'none',
+                        width: '100%',
                       }}
                     >
                       <option value="0">0%</option>
@@ -257,12 +320,12 @@ export function CompositeExpenses({
                     <ChevronDown
                       size={14}
                       style={{
-                        position: "absolute",
+                        position: 'absolute',
                         right: 10,
-                        top: "50%",
-                        transform: "translateY(-50%)",
-                        pointerEvents: "none",
-                        color: "#6b7280",
+                        top: '50%',
+                        transform: 'translateY(-50%)',
+                        pointerEvents: 'none',
+                        color: '#6b7280',
                       }}
                     />
                   </div>
@@ -273,16 +336,19 @@ export function CompositeExpenses({
                   onClick={() => removeDespesaVariavel(item.id)}
                   disabled={despesasVariaveis.length === 1}
                   style={{
-                    padding: "8px 12px",
-                    border: "1px solid #fca5a5",
+                    padding: '8px 12px',
+                    border: '1px solid #fca5a5',
                     borderRadius: 6,
-                    background: "#fee2e2",
-                    color: "#dc2626",
+                    background: '#fee2e2',
+                    color: '#dc2626',
                     fontWeight: 600,
-                    fontSize: "13px",
-                    cursor: despesasVariaveis.length === 1 ? "not-allowed" : "pointer",
+                    fontSize: '13px',
+                    cursor:
+                      despesasVariaveis.length === 1
+                        ? 'not-allowed'
+                        : 'pointer',
                     opacity: despesasVariaveis.length === 1 ? 0.5 : 1,
-                    transition: "0.2s",
+                    transition: '0.2s',
                   }}
                 >
                   Remover
@@ -295,15 +361,15 @@ export function CompositeExpenses({
             type="button"
             onClick={addDespesaVariavel}
             style={{
-              padding: "10px 14px",
-              border: "1px solid var(--border)",
+              padding: '10px 14px',
+              border: '1px solid var(--border)',
               borderRadius: 10,
-              background: "var(--background)",
-              color: "var(--primary)",
+              background: 'var(--background)',
+              color: 'var(--primary)',
               fontWeight: 600,
-              fontSize: "13px",
-              cursor: "pointer",
-              transition: "0.2s",
+              fontSize: '13px',
+              cursor: 'pointer',
+              transition: '0.2s',
               marginTop: 4,
             }}
           >
@@ -312,5 +378,5 @@ export function CompositeExpenses({
         </div>
       </div>
     </div>
-  );
+  )
 }

@@ -1,15 +1,21 @@
-import type { ChangeEvent } from "react";
-import type { ReportFormState } from "../../types/calculo";
+import type { ChangeEvent } from 'react'
+import type { ReportFormState } from '../../types/calculo'
 
 type Props = {
-  reportForm: ReportFormState;
-  onChange: (event: ChangeEvent<HTMLInputElement>) => void;
-  onSubmit: () => void;
-  loading: boolean;
-  message: string | null;
-};
+  reportForm: ReportFormState
+  onChange: (event: ChangeEvent<HTMLInputElement>) => void
+  onSubmit: () => void
+  loading: boolean
+  message: string | null
+}
 
-export function ReportForm({ reportForm, onChange, onSubmit, loading, message }: Props) {
+export function ReportForm({
+  reportForm,
+  onChange,
+  onSubmit,
+  loading,
+  message,
+}: Props) {
   return (
     <section className="sectionentradas">
       <h2>Geração de Relatório</h2>
@@ -65,7 +71,9 @@ export function ReportForm({ reportForm, onChange, onSubmit, loading, message }:
         </div>
       </div>
 
-      <p style={{ marginTop: 16, marginBottom: 8, fontWeight: 600 }}>Assinante</p>
+      <p style={{ marginTop: 16, marginBottom: 8, fontWeight: 600 }}>
+        Assinante
+      </p>
 
       <div className="grid-form-4">
         <div className="form-field">
@@ -93,11 +101,17 @@ export function ReportForm({ reportForm, onChange, onSubmit, loading, message }:
         </div>
       </div>
 
-      <button className="btn" type="button" onClick={onSubmit} disabled={loading} style={{ marginTop: 20 }}>
-        {loading ? "Gerando relatorio..." : "Gerar e Baixar Relatorio"}
+      <button
+        className="btn"
+        type="button"
+        onClick={onSubmit}
+        disabled={loading}
+        style={{ marginTop: 20 }}
+      >
+        {loading ? 'Gerando relatorio...' : 'Gerar e Baixar Relatorio'}
       </button>
 
       {message ? <p style={{ marginTop: 12 }}>{message}</p> : null}
     </section>
-  );
+  )
 }

@@ -1,25 +1,28 @@
-import { NumericInput } from "../shared/NumericInput";
-import type { ChangeEvent } from "react";
-import type { CreditoFixo, DespesaVariavel } from "../../types/calculo";
-import { DEFAULT_ALIQUOTA_CBS_INPUT, REDUCAO_OPTIONS } from "../../utils/constants";
+import { NumericInput } from '../shared/NumericInput'
+import type { ChangeEvent } from 'react'
+import type { CreditoFixo, DespesaVariavel } from '../../types/calculo'
+import {
+  DEFAULT_ALIQUOTA_CBS_INPUT,
+  REDUCAO_OPTIONS,
+} from '../../utils/constants'
 
 type Props = {
-  creditosFixos: CreditoFixo[];
-  despesasVariaveis: DespesaVariavel[];
-  handleCreditoFixoChange: (id: number, value: string) => void;
-  removeCreditoFixo: (id: number) => void;
-  addCreditoFixo: () => void;
+  creditosFixos: CreditoFixo[]
+  despesasVariaveis: DespesaVariavel[]
+  handleCreditoFixoChange: (id: number, value: string) => void
+  removeCreditoFixo: (id: number) => void
+  addCreditoFixo: () => void
   handleDespesaVariavelChange: (
     id: number,
-    field: keyof Omit<DespesaVariavel, "id">,
+    field: keyof Omit<DespesaVariavel, 'id'>,
     value: string,
-  ) => void;
-  removeDespesaVariavel: (id: number) => void;
-  addDespesaVariavel: () => void;
-  aliquotaCBS: string;
-  reducao: string;
-  onChange: (event: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => void;
-};
+  ) => void
+  removeDespesaVariavel: (id: number) => void
+  addDespesaVariavel: () => void
+  aliquotaCBS: string
+  reducao: string
+  onChange: (event: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => void
+}
 
 export function AdvancedOptions({
   creditosFixos,
@@ -35,23 +38,38 @@ export function AdvancedOptions({
   onChange,
 }: Props) {
   return (
-    <div style={{ marginTop: 28, display: "flex", flexDirection: "column", gap: 24 }}>
+    <div
+      style={{
+        marginTop: 28,
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 24,
+      }}
+    >
       {/* ===== SEÇÃO 1: CONFIGURAÇÕES TRIBUTÁRIAS ===== */}
-      <div style={{ paddingBottom: 20, borderBottom: "1px solid var(--border)" }}>
+      <div
+        style={{ paddingBottom: 20, borderBottom: '1px solid var(--border)' }}
+      >
         <h3
           style={{
-            margin: "0 0 16px 0",
-            fontSize: "14px",
+            margin: '0 0 16px 0',
+            fontSize: '14px',
             fontWeight: 700,
-            color: "#334155",
-            textTransform: "uppercase",
-            letterSpacing: "0.08em",
+            color: '#334155',
+            textTransform: 'uppercase',
+            letterSpacing: '0.08em',
           }}
         >
           Configurações Tributárias
         </h3>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 12 }}>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+            gap: 12,
+          }}
+        >
           <div className="field">
             <label htmlFor="aliquotaCBS">Alíquota do CBS</label>
             <div className="input-wrapper">
@@ -72,7 +90,13 @@ export function AdvancedOptions({
           <div className="field">
             <label htmlFor="reducao">Estratégia de Redução</label>
             <div className="input-wrapper">
-              <select className="select" id="reducao" name="reducao" value={reducao} onChange={onChange}>
+              <select
+                className="select"
+                id="reducao"
+                name="reducao"
+                value={reducao}
+                onChange={onChange}
+              >
                 {REDUCAO_OPTIONS.map((option) => (
                   <option key={option.value} value={option.value}>
                     {option.label}
@@ -85,35 +109,44 @@ export function AdvancedOptions({
       </div>
 
       {/* ===== SEÇÃO 2: CRÉDITOS FIXOS ===== */}
-      <div style={{ paddingBottom: 20, borderBottom: "1px solid var(--border)" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
+      <div
+        style={{ paddingBottom: 20, borderBottom: '1px solid var(--border)' }}
+      >
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            marginBottom: 16,
+          }}
+        >
           <h3
             style={{
               margin: 0,
-              fontSize: "14px",
+              fontSize: '14px',
               fontWeight: 700,
-              color: "#334155",
-              textTransform: "uppercase",
-              letterSpacing: "0.08em",
+              color: '#334155',
+              textTransform: 'uppercase',
+              letterSpacing: '0.08em',
             }}
           >
             Créditos Fixos (Despesas Compostas)
           </h3>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           {creditosFixos.map((item) => (
             <div
               key={item.id}
               style={{
-                display: "grid",
-                gridTemplateColumns: "1fr auto",
+                display: 'grid',
+                gridTemplateColumns: '1fr auto',
                 gap: 8,
-                alignItems: "center",
+                alignItems: 'center',
                 padding: 12,
-                border: "1px solid var(--border)",
+                border: '1px solid var(--border)',
                 borderRadius: 10,
-                backgroundColor: "var(--background)",
+                backgroundColor: 'var(--background)',
               }}
             >
               <NumericInput
@@ -127,7 +160,7 @@ export function AdvancedOptions({
                 onChange={(e: ChangeEvent<HTMLInputElement>) =>
                   handleCreditoFixoChange(item.id, e.target.value)
                 }
-                style={{ fontSize: "14px", padding: "8px 10px" }}
+                style={{ fontSize: '14px', padding: '8px 10px' }}
               />
 
               <button
@@ -135,16 +168,17 @@ export function AdvancedOptions({
                 onClick={() => removeCreditoFixo(item.id)}
                 disabled={creditosFixos.length === 1}
                 style={{
-                  padding: "8px 12px",
-                  border: "1px solid #fca5a5",
+                  padding: '8px 12px',
+                  border: '1px solid #fca5a5',
                   borderRadius: 6,
-                  background: "#fee2e2",
-                  color: "#dc2626",
+                  background: '#fee2e2',
+                  color: '#dc2626',
                   fontWeight: 600,
-                  fontSize: "13px",
-                  cursor: creditosFixos.length === 1 ? "not-allowed" : "pointer",
+                  fontSize: '13px',
+                  cursor:
+                    creditosFixos.length === 1 ? 'not-allowed' : 'pointer',
                   opacity: creditosFixos.length === 1 ? 0.5 : 1,
-                  transition: "0.2s",
+                  transition: '0.2s',
                 }}
               >
                 Remover
@@ -156,15 +190,15 @@ export function AdvancedOptions({
             type="button"
             onClick={addCreditoFixo}
             style={{
-              padding: "10px 14px",
-              border: "1px solid var(--border)",
+              padding: '10px 14px',
+              border: '1px solid var(--border)',
               borderRadius: 10,
-              background: "var(--background)",
-              color: "var(--primary)",
+              background: 'var(--background)',
+              color: 'var(--primary)',
               fontWeight: 600,
-              fontSize: "13px",
-              cursor: "pointer",
-              transition: "0.2s",
+              fontSize: '13px',
+              cursor: 'pointer',
+              transition: '0.2s',
               marginTop: 4,
             }}
           >
@@ -177,35 +211,35 @@ export function AdvancedOptions({
       <div>
         <h3
           style={{
-            margin: "0 0 16px 0",
-            fontSize: "14px",
+            margin: '0 0 16px 0',
+            fontSize: '14px',
             fontWeight: 700,
-            color: "#334155",
-            textTransform: "uppercase",
-            letterSpacing: "0.08em",
+            color: '#334155',
+            textTransform: 'uppercase',
+            letterSpacing: '0.08em',
           }}
         >
           Despesas Variáveis (Despesas Compostas)
         </h3>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           {despesasVariaveis.map((item) => (
             <div
               key={item.id}
               style={{
                 padding: 14,
-                border: "1px solid var(--border)",
+                border: '1px solid var(--border)',
                 borderRadius: 10,
-                backgroundColor: "var(--background)",
+                backgroundColor: 'var(--background)',
               }}
             >
               {/* Linha do valor */}
               <div
                 style={{
-                  display: "grid",
-                  gridTemplateColumns: "1fr auto",
+                  display: 'grid',
+                  gridTemplateColumns: '1fr auto',
                   gap: 8,
-                  alignItems: "center",
+                  alignItems: 'center',
                   marginBottom: 10,
                 }}
               >
@@ -218,9 +252,13 @@ export function AdvancedOptions({
                   placeholder="R$ 0,00"
                   value={item.valor}
                   onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                    handleDespesaVariavelChange(item.id, "valor", e.target.value)
+                    handleDespesaVariavelChange(
+                      item.id,
+                      'valor',
+                      e.target.value,
+                    )
                   }
-                  style={{ fontSize: "14px", padding: "8px 10px" }}
+                  style={{ fontSize: '14px', padding: '8px 10px' }}
                 />
 
                 <button
@@ -228,16 +266,19 @@ export function AdvancedOptions({
                   onClick={() => removeDespesaVariavel(item.id)}
                   disabled={despesasVariaveis.length === 1}
                   style={{
-                    padding: "8px 12px",
-                    border: "1px solid #fca5a5",
+                    padding: '8px 12px',
+                    border: '1px solid #fca5a5',
                     borderRadius: 6,
-                    background: "#fee2e2",
-                    color: "#dc2626",
+                    background: '#fee2e2',
+                    color: '#dc2626',
                     fontWeight: 600,
-                    fontSize: "13px",
-                    cursor: despesasVariaveis.length === 1 ? "not-allowed" : "pointer",
+                    fontSize: '13px',
+                    cursor:
+                      despesasVariaveis.length === 1
+                        ? 'not-allowed'
+                        : 'pointer',
                     opacity: despesasVariaveis.length === 1 ? 0.5 : 1,
-                    transition: "0.2s",
+                    transition: '0.2s',
                   }}
                 >
                   Remover
@@ -249,10 +290,10 @@ export function AdvancedOptions({
                 <label
                   htmlFor={`reducao-fornecedor-${item.id}`}
                   style={{
-                    fontSize: "11px",
-                    color: "#6b7280",
+                    fontSize: '11px',
+                    color: '#6b7280',
                     fontWeight: 500,
-                    display: "block",
+                    display: 'block',
                     marginBottom: 6,
                   }}
                 >
@@ -263,9 +304,13 @@ export function AdvancedOptions({
                   className="select"
                   value={item.reducaoFornecedor}
                   onChange={(e: ChangeEvent<HTMLSelectElement>) =>
-                    handleDespesaVariavelChange(item.id, "reducaoFornecedor", e.target.value)
+                    handleDespesaVariavelChange(
+                      item.id,
+                      'reducaoFornecedor',
+                      e.target.value,
+                    )
                   }
-                  style={{ fontSize: "13px", padding: "8px 10px" }}
+                  style={{ fontSize: '13px', padding: '8px 10px' }}
                 >
                   <option value="0">0%</option>
                   <option value="0.3">30%</option>
@@ -282,15 +327,15 @@ export function AdvancedOptions({
             type="button"
             onClick={addDespesaVariavel}
             style={{
-              padding: "10px 14px",
-              border: "1px solid var(--border)",
+              padding: '10px 14px',
+              border: '1px solid var(--border)',
               borderRadius: 10,
-              background: "var(--background)",
-              color: "var(--primary)",
+              background: 'var(--background)',
+              color: 'var(--primary)',
               fontWeight: 600,
-              fontSize: "13px",
-              cursor: "pointer",
-              transition: "0.2s",
+              fontSize: '13px',
+              cursor: 'pointer',
+              transition: '0.2s',
               marginTop: 4,
             }}
           >
@@ -299,5 +344,5 @@ export function AdvancedOptions({
         </div>
       </div>
     </div>
-  );
+  )
 }

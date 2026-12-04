@@ -1,27 +1,27 @@
-import type { LucroRealResponse } from "../../types/calculo";
-import { formatMoney } from "../../utils/formatters";
+import type { LucroRealResponse } from '../../types/calculo'
+import { formatMoney } from '../../utils/formatters'
 
 type Props = {
-  calc: LucroRealResponse["calculos"];
-};
+  calc: LucroRealResponse['calculos']
+}
 
 export function ResultadoLucroReal({ calc }: Props) {
   const parseValue = (input: unknown): number => {
-    if (typeof input === "number") return input;
-    if (typeof input === "object" && input !== null && "valor" in input) {
-      const maybe = (input as { valor?: unknown }).valor;
-      return typeof maybe === "number" ? maybe : 0;
+    if (typeof input === 'number') return input
+    if (typeof input === 'object' && input !== null && 'valor' in input) {
+      const maybe = (input as { valor?: unknown }).valor
+      return typeof maybe === 'number' ? maybe : 0
     }
-    return 0;
-  };
+    return 0
+  }
 
-  const pis = parseValue(calc.pisecofins.PIS);
-  const cofins = parseValue(calc.pisecofins.COFINS);
-  const cbsCredito = parseValue(calc.apuracao_cbs.cbs_credito);
-  const cbsDebito = parseValue(calc.apuracao_cbs.cbs_debito);
-  const pismaiscofins = pis + cofins;
+  const pis = parseValue(calc.pisecofins.PIS)
+  const cofins = parseValue(calc.pisecofins.COFINS)
+  const cbsCredito = parseValue(calc.apuracao_cbs.cbs_credito)
+  const cbsDebito = parseValue(calc.apuracao_cbs.cbs_debito)
+  const pismaiscofins = pis + cofins
 
-  const cbsFinal = parseValue(calc.finais?.cbs_final);
+  const cbsFinal = parseValue(calc.finais?.cbs_final)
 
   return (
     <div className="surface-results">
@@ -66,5 +66,5 @@ export function ResultadoLucroReal({ calc }: Props) {
         </div>
       </section>
     </div>
-  );
+  )
 }

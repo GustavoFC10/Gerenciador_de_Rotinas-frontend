@@ -1,8 +1,8 @@
-import { Mail, Phone, MapPin, TrendingUp } from "lucide-react";
-import logo from "../assets/jaralcon-logo.png";
+import { Mail, Phone, MapPin, TrendingUp } from 'lucide-react'
+import logo from '../assets/jaralcon-logo.png'
 
 export function CalculoFooter() {
-  const currentYear = new Date().getFullYear();
+  const currentYear = new Date().getFullYear()
 
   return (
     <footer className="footer">
@@ -14,7 +14,9 @@ export function CalculoFooter() {
           </div>
           <div>
             <h2 className="footer-title">Simulador Tributário</h2>
-            <p className="footer-subtitle">Reforma Tributária • Simples Nacional</p>
+            <p className="footer-subtitle">
+              Reforma Tributária • Simples Nacional
+            </p>
           </div>
         </div>
 
@@ -67,9 +69,10 @@ export function CalculoFooter() {
       <div className="footer-bottom">
         <p>© {currentYear} Jaralcon. Todos os direitos reservados.</p>
         <p className="footer-disclaimer">
-          As simulações são baseadas na legislação vigente e têm caráter informativo.
+          As simulações são baseadas na legislação vigente e têm caráter
+          informativo.
         </p>
       </div>
     </footer>
-  );
+  )
 }

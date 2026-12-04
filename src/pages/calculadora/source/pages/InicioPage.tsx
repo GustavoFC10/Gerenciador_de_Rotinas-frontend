@@ -1,41 +1,43 @@
-import { ChevronRight } from "lucide-react";
-import { CalculoHeader } from "../components/Header";
-import "./Simulador.css";
-import { CalculoFooter } from "../components/Footer";
+import { ChevronRight } from 'lucide-react'
+import { CalculoHeader } from '../components/Header'
+import './Simulador.css'
+import { CalculoFooter } from '../components/Footer'
 
 type Props = {
-  canOpenAdmin?: boolean;
-  onOpenAdmin?: () => void;
-  onLogout: () => Promise<void>;
-  onSectionChange?: (section: "inicio" | "simplesNacional" | "lucroPresumido" | "lucroReal") => void;
-};
+  canOpenAdmin?: boolean
+  onOpenAdmin?: () => void
+  onLogout: () => Promise<void>
+  onSectionChange?: (
+    section: 'inicio' | 'simplesNacional' | 'lucroPresumido' | 'lucroReal',
+  ) => void
+}
 
 const regimes = [
   {
-    id: "simplesNacional" as const,
-    iconColor: "#2563eb",
-    iconBg: "#eff6ff",
-    title: "Simples Nacional",
+    id: 'simplesNacional' as const,
+    iconColor: '#2563eb',
+    iconBg: '#eff6ff',
+    title: 'Simples Nacional',
     description:
-      "Ideal para micro e pequenas empresas. Arrecadação unificada de tributos com alíquotas progressivas divididas por anexos e faixas de faturamento.",
+      'Ideal para micro e pequenas empresas. Arrecadação unificada de tributos com alíquotas progressivas divididas por anexos e faixas de faturamento.',
   },
   {
-    id: "lucroPresumido" as const,
-    iconColor: "#2563eb",
-    iconBg: "#eff6ff",
-    title: "Lucro Presumido",
+    id: 'lucroPresumido' as const,
+    iconColor: '#2563eb',
+    iconBg: '#eff6ff',
+    title: 'Lucro Presumido',
     description:
-      "Regime simplificado para determinar a base de cálculo do IRPJ e da CSLL através de percentuais fixos pré-definidos pela legislação.",
+      'Regime simplificado para determinar a base de cálculo do IRPJ e da CSLL através de percentuais fixos pré-definidos pela legislação.',
   },
   {
-    id: "lucroReal" as const,
-    iconColor: "#2563eb",
-    iconBg: "#eff6ff",
-    title: "Lucro Real",
+    id: 'lucroReal' as const,
+    iconColor: '#2563eb',
+    iconBg: '#eff6ff',
+    title: 'Lucro Real',
     description:
-      "Regime obrigatório para grandes faturamentos, onde a tributação é calculada com base no lucro líquido real gerado pela empresa no período.",
+      'Regime obrigatório para grandes faturamentos, onde a tributação é calculada com base no lucro líquido real gerado pela empresa no período.',
   },
-];
+]
 
 export function InicioPage({
   canOpenAdmin = false,
@@ -44,20 +46,20 @@ export function InicioPage({
   onSectionChange,
 }: Props) {
   const handleSectionChange = (
-    section: "inicio" | "simplesNacional" | "lucroPresumido" | "lucroReal"
+    section: 'inicio' | 'simplesNacional' | 'lucroPresumido' | 'lucroReal',
   ) => {
     if (onSectionChange) {
-      onSectionChange(section);
-      return;
+      onSectionChange(section)
+      return
     }
-    if (section === "simplesNacional") {
-      window.location.hash = "#/simples-nacional";
-    } else if (section === "lucroPresumido") {
-      window.location.hash = "#/lucro-presumido";
-    } else if (section === "lucroReal") {
-      window.location.hash = "#/lucro-real";
+    if (section === 'simplesNacional') {
+      window.location.hash = '#/simples-nacional'
+    } else if (section === 'lucroPresumido') {
+      window.location.hash = '#/lucro-presumido'
+    } else if (section === 'lucroReal') {
+      window.location.hash = '#/lucro-real'
     }
-  };
+  }
 
   return (
     <main className="page">
@@ -106,11 +108,11 @@ export function InicioPage({
                   <ChevronRight size={16} />
                 </button>
               </div>
-            );
+            )
           })}
         </div>
       </div>
       <CalculoFooter />
     </main>
-  );
+  )
 }
