@@ -1,3 +1,5 @@
+import Button from '../../../../../components/ui/Button'
+import Card from '../../../../../components/ui/Card'
 import { NumericInput } from '../shared/NumericInput'
 import { useState, type ChangeEvent } from 'react'
 import type {
@@ -110,8 +112,8 @@ export function LucroPresumidoForm({
   const [presuncaoCSLLHovered, setPresuncaoCSLLHovered] = useState(false)
 
   return (
-    <section className="sectionentradas">
-      <h2>Dados de Entrada</h2>
+    <Card className="sectionentradas overflow-visible">
+      <h2 className="app-section-title">Dados de Entrada</h2>
 
       <div className="grid-form-4">
         <div className="form-field">
@@ -203,7 +205,8 @@ export function LucroPresumidoForm({
           transition: 'all 0.2s ease',
         }}
         onMouseEnter={(e) => {
-          e.currentTarget.style.backgroundColor = '#f0f4f8'
+          e.currentTarget.style.backgroundColor =
+            'var(--color-control-hover-bg)'
         }}
         onMouseLeave={(e) => {
           e.currentTarget.style.backgroundColor = 'var(--background)'
@@ -246,7 +249,7 @@ export function LucroPresumidoForm({
           <div style={{ position: 'relative' }}>
             <select
               id="PresuncaoIRPJ"
-              className="select"
+              className="select ui-control"
               name="PresuncaoIRPJ"
               value={irpjOpen ? '' : form.PresuncaoIRPJ}
               onChange={onChange}
@@ -262,7 +265,7 @@ export function LucroPresumidoForm({
                 border: '1px solid var(--border)',
                 borderRadius: 12,
                 background: presuncaoIRPJHovered
-                  ? '#f0f4f8'
+                  ? 'var(--color-control-hover-bg)'
                   : 'var(--background)',
                 color: 'var(--primary)',
                 fontWeight: 600,
@@ -293,7 +296,7 @@ export function LucroPresumidoForm({
                 border: 'none',
                 cursor: 'pointer',
                 padding: 0,
-                color: irpjOpen ? 'var(--primary)' : '#6b7280',
+                color: irpjOpen ? 'var(--primary)' : 'var(--color-text-muted)',
                 display: 'flex',
                 alignItems: 'center',
               }}
@@ -361,7 +364,7 @@ export function LucroPresumidoForm({
           <div style={{ position: 'relative' }}>
             <select
               id="PresuncaoCSLL"
-              className="select"
+              className="select ui-control"
               name="PresuncaoCSLL"
               value={csllOpen ? '' : form.PresuncaoCSLL}
               onChange={onChange}
@@ -377,7 +380,7 @@ export function LucroPresumidoForm({
                 border: '1px solid var(--border)',
                 borderRadius: 12,
                 background: presuncaoCSLLHovered
-                  ? '#f0f4f8'
+                  ? 'var(--color-control-hover-bg)'
                   : 'var(--background)',
                 color: 'var(--primary)',
                 fontWeight: 600,
@@ -406,7 +409,7 @@ export function LucroPresumidoForm({
                 border: 'none',
                 cursor: 'pointer',
                 padding: 0,
-                color: csllOpen ? 'var(--primary)' : '#6b7280',
+                color: csllOpen ? 'var(--primary)' : 'var(--color-text-muted)',
                 display: 'flex',
                 alignItems: 'center',
               }}
@@ -471,18 +474,19 @@ export function LucroPresumidoForm({
       </div>
 
       {error ? (
-        <p style={{ marginTop: 12, color: '#b91c1c' }}>{error}</p>
+        <p style={{ marginTop: 12, color: 'var(--status-error-text)' }}>
+          {error}
+        </p>
       ) : null}
 
-      <button
-        className="btn"
-        type="button"
+      <Button
+        tone="primary"
+        className="mt-5 w-full"
         onClick={onCalculate}
         disabled={loading}
-        style={{ marginTop: 20 }}
       >
         {loading ? 'Calculando...' : 'Calcular'}
-      </button>
-    </section>
+      </Button>
+    </Card>
   )
 }

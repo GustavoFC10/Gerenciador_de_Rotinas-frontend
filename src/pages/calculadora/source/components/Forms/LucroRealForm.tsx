@@ -1,3 +1,5 @@
+import Button from '../../../../../components/ui/Button'
+import Card from '../../../../../components/ui/Card'
 import { NumericInput } from '../shared/NumericInput'
 import { useState, type ChangeEvent } from 'react'
 import type {
@@ -99,8 +101,8 @@ export function LucroRealForm({
   const [taxSettingsOpen, setTaxSettingsOpen] = useState(false)
 
   return (
-    <section className="sectionentradas">
-      <h2>Dados de Entrada</h2>
+    <Card className="sectionentradas overflow-visible">
+      <h2 className="app-section-title">Dados de Entrada</h2>
 
       <div className="grid-form-4">
         <div className="form-field">
@@ -270,7 +272,8 @@ export function LucroRealForm({
           transition: 'all 0.2s ease',
         }}
         onMouseEnter={(e) => {
-          e.currentTarget.style.backgroundColor = '#f0f4f8'
+          e.currentTarget.style.backgroundColor =
+            'var(--color-control-hover-bg)'
         }}
         onMouseLeave={(e) => {
           e.currentTarget.style.backgroundColor = 'var(--background)'
@@ -301,18 +304,19 @@ export function LucroRealForm({
       )}
 
       {error ? (
-        <p style={{ marginTop: 12, color: '#b91c1c' }}>{error}</p>
+        <p style={{ marginTop: 12, color: 'var(--status-error-text)' }}>
+          {error}
+        </p>
       ) : null}
 
-      <button
-        className="btn"
-        type="button"
+      <Button
+        tone="primary"
+        className="mt-5 w-full"
         onClick={onCalculate}
         disabled={loading}
-        style={{ marginTop: 20 }}
       >
         {loading ? 'Calculando...' : 'Calcular'}
-      </button>
-    </section>
+      </Button>
+    </Card>
   )
 }

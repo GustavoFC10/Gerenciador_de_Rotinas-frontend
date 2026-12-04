@@ -70,8 +70,9 @@ describe('CalculadoraModulePage', () => {
     expect(
       sidebar.querySelector('[aria-label="Abrir perfil de Ana Souza"]'),
     ).toHaveProperty('pathname', '/perfil')
+    expect(main.querySelector('h1')?.textContent).toBe('Lucro Real')
     expect(main.querySelector('label[for="compras"]')).not.toBeNull()
-    expect(main.querySelector('footer')).not.toBeNull()
+    expect(main.querySelector('footer')).toBeNull()
 
     await act(async () =>
       host

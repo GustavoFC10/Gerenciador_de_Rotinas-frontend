@@ -40,7 +40,11 @@ export function PresuncaoIRPJItemComponent({
       >
         <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
           <label
-            style={{ fontSize: '11px', color: '#6b7280', fontWeight: 500 }}
+            style={{
+              fontSize: '11px',
+              color: 'var(--color-text-muted)',
+              fontWeight: 500,
+            }}
           >
             Valor
           </label>
@@ -60,13 +64,17 @@ export function PresuncaoIRPJItemComponent({
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
           <label
-            style={{ fontSize: '11px', color: '#6b7280', fontWeight: 500 }}
+            style={{
+              fontSize: '11px',
+              color: 'var(--color-text-muted)',
+              fontWeight: 500,
+            }}
           >
             Presunção IRPJ
           </label>
           <div style={{ position: 'relative' }}>
             <select
-              className="select"
+              className="select ui-control"
               value={item.reducao}
               onChange={(e: ChangeEvent<HTMLSelectElement>) =>
                 onChange(item.id, 'reducao', e.target.value)
@@ -91,7 +99,7 @@ export function PresuncaoIRPJItemComponent({
                 top: '50%',
                 transform: 'translateY(-50%)',
                 pointerEvents: 'none',
-                color: '#6b7280',
+                color: 'var(--color-text-muted)',
               }}
             />
           </div>
@@ -102,10 +110,10 @@ export function PresuncaoIRPJItemComponent({
           disabled={!canRemove}
           style={{
             padding: '8px 12px',
-            border: '1px solid #fca5a5',
+            border: '1px solid var(--status-error-border)',
             borderRadius: 6,
-            background: '#fee2e2',
-            color: '#dc2626',
+            background: 'var(--status-error-soft-bg)',
+            color: 'var(--status-error-text)',
             fontWeight: 600,
             fontSize: '13px',
             cursor: !canRemove ? 'not-allowed' : 'pointer',

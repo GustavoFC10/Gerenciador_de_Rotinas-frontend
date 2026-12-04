@@ -1,4 +1,5 @@
 import type { InputHTMLAttributes } from 'react'
+import '../../../../../components/ui/primitives.css'
 
 type NumericInputProps = InputHTMLAttributes<HTMLInputElement> & {
   kind: 'currency' | 'percent'
@@ -27,7 +28,7 @@ export function NumericInput({
   return (
     <input
       {...props}
-      className={className}
+      className={`ui-control ${className}`}
       type="text"
       inputMode={kind === 'currency' ? 'numeric' : 'decimal'}
       onChange={(event) => {
