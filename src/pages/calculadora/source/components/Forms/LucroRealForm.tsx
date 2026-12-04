@@ -7,9 +7,10 @@ import type {
   CreditoFixo,
   DespesaVariavel,
 } from '../../types/calculo'
-import { ChevronDown, Settings } from 'lucide-react'
 import { CompositeExpenses } from '../CompositeExpenses/CompositeExpenses'
 import { TaxSettings } from '../TaxSettings/TaxSettings'
+import { TaxSettingsButton } from '../TaxSettings/TaxSettingsButton'
+import { SettingsToggleButton } from '../shared/SettingsToggleButton'
 
 type Props = {
   form: CalculoFormState
@@ -137,27 +138,12 @@ export function LucroRealForm({
               readOnly={compositePurchasesOpen}
               style={{ paddingRight: 44, width: '100%' }}
             />
-            <button
-              type="button"
+            <SettingsToggleButton
+              label="Compras compostas"
+              pressed={compositePurchasesOpen}
               onClick={() => setCompositePurchasesOpen(!compositePurchasesOpen)}
-              aria-label="Abrir Compras Compostas"
-              style={{
-                position: 'absolute',
-                top: '50%',
-                right: 10,
-                transform: 'translateY(-50%)',
-                border: 'none',
-                background: 'transparent',
-                padding: 6,
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'var(--primary)',
-              }}
-            >
-              <Settings size={18} />
-            </button>
+              className="absolute right-1.5 top-1/2 -translate-y-1/2"
+            />
           </div>
         </div>
 
@@ -177,27 +163,12 @@ export function LucroRealForm({
               readOnly={compositeExpensesOpen}
               style={{ paddingRight: 44, width: '100%' }}
             />
-            <button
-              type="button"
+            <SettingsToggleButton
+              label="Despesas compostas"
+              pressed={compositeExpensesOpen}
               onClick={() => setCompositeExpensesOpen(!compositeExpensesOpen)}
-              aria-label="Abrir Despesas Compostas"
-              style={{
-                position: 'absolute',
-                top: '50%',
-                right: 10,
-                transform: 'translateY(-50%)',
-                border: 'none',
-                background: 'transparent',
-                padding: 6,
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'var(--primary)',
-              }}
-            >
-              <Settings size={18} />
-            </button>
+              className="absolute right-1.5 top-1/2 -translate-y-1/2"
+            />
           </div>
         </div>
       </div>
@@ -252,42 +223,10 @@ export function LucroRealForm({
         </div>
       )}
 
-      <button
-        type="button"
+      <TaxSettingsButton
+        open={taxSettingsOpen}
         onClick={() => setTaxSettingsOpen(!taxSettingsOpen)}
-        style={{
-          marginTop: 24,
-          width: '100%',
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          padding: '12px 16px',
-          border: '1px solid var(--border)',
-          borderRadius: 12,
-          background: 'var(--background)',
-          color: 'var(--primary)',
-          fontWeight: 600,
-          fontSize: '14px',
-          cursor: 'pointer',
-          transition: 'all 0.2s ease',
-        }}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.backgroundColor =
-            'var(--color-control-hover-bg)'
-        }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.backgroundColor = 'var(--background)'
-        }}
-      >
-        <span>Configurações Tributárias</span>
-        <ChevronDown
-          size={18}
-          style={{
-            transform: taxSettingsOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-            transition: 'transform 0.2s ease',
-          }}
-        />
-      </button>
+      />
 
       {taxSettingsOpen && (
         <TaxSettings

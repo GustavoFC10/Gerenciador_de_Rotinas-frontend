@@ -1,4 +1,9 @@
+:root:has(#calculadora-main) {
+  scrollbar-gutter: stable;
+}
+
 .calculator-content {
+  --calculator-settings-active: #1d4ed8;
   --background: var(--color-panel-soft-bg);
   --card: var(--color-panel-bg);
   --border: var(--color-panel-border);
@@ -34,7 +39,38 @@
 }
 
 :root[data-theme='dark'] .calculator-content {
+  --calculator-settings-active: #60a5fa;
   color-scheme: dark;
+}
+
+:where(.calculator-content) .calculator-settings-icon {
+  color: var(--color-text-muted);
+  transform: rotate(0deg);
+  transition:
+    transform 240ms ease,
+    color 160ms ease,
+    stroke-width 160ms ease;
+}
+
+:where(.calculator-content) .calculator-settings-icon[data-active] {
+  color: var(--calculator-settings-active);
+  stroke-width: 2.75;
+  transform: rotate(105deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.calculator-content) .calculator-settings-icon {
+    transition: none;
+  }
+}
+
+:where(.calculator-content) .calculator-select-chevron {
+  pointer-events: none;
+}
+
+:where(.calculator-content) select:disabled ~ .calculator-select-chevron {
+  color: var(--color-text-subtle);
+  opacity: 0.6;
 }
 
 :where(.calculator-content) .container {

@@ -1,4 +1,6 @@
-import type { InputHTMLAttributes } from 'react'
+import { useId, useState, type InputHTMLAttributes } from 'react'
+
+import { formatAliquotaPercentDisplay } from '../../utils/formatters'
 import '../../../../../components/ui/primitives.css'
 
 type NumericInputProps = InputHTMLAttributes<HTMLInputElement> & {
@@ -8,29 +10,35 @@ type NumericInputProps = InputHTMLAttributes<HTMLInputElement> & {
 export function NumericInput({
   kind,
   className = 'input',
+  value,
+  placeholder,
   onChange,
-  onFocus,
-  onClick,
+  onBlur,
   onKeyDown,
+  'aria-describedby': describedBy,
   ...props
 }: NumericInputProps) {
-  function moveBeforePercent(input: HTMLInputElement) {
-    if (
-      kind === 'percent' &&
-      input.value.endsWith('%') &&
-      input.selectionStart === input.selectionEnd &&
-      input.selectionStart === input.value.length
-    ) {
-      input.setSelectionRange(input.value.length - 1, input.value.length - 1)
-    }
+  const unitId = useId()
+  const [editingPercent, setEditingPercent] = useState(false)
+  const percent = kind === 'percent'
+  let displayValue = value
+  if (percent && typeof value === 'string') {
+    displayValue = editingPercent
+      ? value.replace(/%$/, '')
+      : formatAliquotaPercentDisplay(value)
   }
 
-  return (
+  const input = (
     <input
       {...props}
-      className={`ui-control ${className}`}
+      className={`ui-control ${percent ? 'pr-8' : ''} ${className}`}
       type="text"
       inputMode={kind === 'currency' ? 'numeric' : 'decimal'}
+      value={displayValue}
+      placeholder={percent ? placeholder?.replace(/%$/, '') : placeholder}
+      aria-describedby={
+        percent ? [describedBy, unitId].filter(Boolean).join(' ') : describedBy
+      }
       onChange={(event) => {
         const input = event.currentTarget
         const start = input.selectionStart ?? input.value.length
@@ -48,6 +56,7 @@ export function NumericInput({
         const endCount =
           count(currency ? input.value.slice(end) : input.value.slice(0, end)) +
           (leadingDecimal && end > 0 ? 1 : 0)
+        if (percent) setEditingPercent(true)
         onChange?.(event)
 
         queueMicrotask(() => {
@@ -69,19 +78,14 @@ export function NumericInput({
           input.setSelectionRange(position(startCount), position(endCount))
         })
       }}
-      onFocus={(event) => {
-        moveBeforePercent(event.currentTarget)
-        onFocus?.(event)
-      }}
-      onClick={(event) => {
-        moveBeforePercent(event.currentTarget)
-        onClick?.(event)
+      onBlur={(event) => {
+        if (percent) setEditingPercent(false)
+        onBlur?.(event)
       }}
       onKeyDown={(event) => {
         onKeyDown?.(event)
         if (event.defaultPrevented) return
         const input = event.currentTarget
-        if (event.key === 'Backspace') moveBeforePercent(input)
         const caret = input.selectionStart
         if (
           kind !== 'currency' ||
@@ -108,5 +112,19 @@ export function NumericInput({
         }
       }}
     />
+  )
+
+  if (!percent) return input
+
+  return (
+    <div className="relative">
+      {input}
+      <span
+        id={unitId}
+        className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-[var(--color-text-muted)]"
+      >
+        %
+      </span>
+    </div>
   )
 }

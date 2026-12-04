@@ -120,4 +120,81 @@ describe('CalculadoraModulePage', () => {
       'Simples Nacional',
     )
   })
+
+  it('exibe a alíquota e atualiza o estado da redução por faturamento', async () => {
+    await render('/calculadora#/lucro-real')
+
+    const settings = [
+      ...host.querySelectorAll<HTMLButtonElement>('main button'),
+    ].find((button) => button.textContent === 'Configurações Tributárias')!
+    expect(settings.getAttribute('aria-expanded')).toBe('false')
+    expect(settings.querySelector('.calculator-settings-icon')).toBeNull()
+    await act(async () => settings.click())
+    expect(settings.getAttribute('aria-expanded')).toBe('true')
+    expect(host.querySelector('#aliquotaCBS')).toHaveProperty('value', '11,34')
+
+    const gear = () =>
+      host.querySelector<HTMLButtonElement>(
+        'button[aria-label="Redução por faturamento"]',
+      )!
+    const reduction = () => host.querySelector<HTMLSelectElement>('#reducao')!
+    expect(gear().getAttribute('aria-pressed')).toBe('false')
+    expect(gear().firstElementChild?.hasAttribute('data-active')).toBe(false)
+    expect(reduction().disabled).toBe(false)
+
+    await act(async () => gear().click())
+    expect(gear().getAttribute('aria-pressed')).toBe('true')
+    expect(gear().childElementCount).toBe(1)
+    expect(gear().firstElementChild?.hasAttribute('data-active')).toBe(true)
+    expect(reduction().disabled).toBe(true)
+    expect(reduction().selectedOptions[0]?.textContent).toBe(
+      'Redução por faturamento',
+    )
+
+    await act(async () => settings.click())
+    expect(settings.getAttribute('aria-expanded')).toBe('false')
+    await act(async () => settings.click())
+    expect(gear().getAttribute('aria-pressed')).toBe('true')
+    expect(reduction().disabled).toBe(true)
+
+    await act(async () => gear().click())
+    expect(gear().getAttribute('aria-pressed')).toBe('false')
+    expect(reduction().disabled).toBe(false)
+  })
+
+  it('formata a alíquota ao sair do campo sem colocar o símbolo entre os caracteres editáveis', async () => {
+    await render('/calculadora#/simples-nacional')
+    const settings = host.querySelector<HTMLButtonElement>(
+      'main button[aria-expanded]',
+    )!
+    await act(async () => settings.click())
+
+    const field = host.querySelector<HTMLInputElement>('#aliquotaCBS')!
+    const unit = document.getElementById(
+      field.getAttribute('aria-describedby')!,
+    )
+    expect(unit?.textContent).toBe('%')
+    const setInputValue = Object.getOwnPropertyDescriptor(
+      HTMLInputElement.prototype,
+      'value',
+    )!.set!
+
+    for (const [typed, editing, formatted] of [
+      ['12,', '12,', '12,00'],
+      ['8', '8', '8,00'],
+      ['12.1254%', '12,1254', '12,1254'],
+      ['1.234,56%', '1234,56', '1234,56'],
+      ['', '', ''],
+    ]) {
+      await act(async () => {
+        field.focus()
+        setInputValue.call(field, typed)
+        field.dispatchEvent(new Event('input', { bubbles: true }))
+      })
+      expect(field.value).toBe(editing)
+
+      await act(async () => field.blur())
+      expect(field.value).toBe(formatted)
+    }
+  })
 })
